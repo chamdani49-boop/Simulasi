@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bunga Kredit Mitsubishi</title>
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--tx:#1d1d1b;--mu:#6b6a65;--bd:#e2e0d8;--ac:#e8590c;--ok:#2b8a3e;--bar:#ffd8bf;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161615;--card:#232321;--tx:#f1efe8;--mu:#a09e96;--bd:#37362f;--ac:#ff922b;--ok:#69db7c;--bar:#5c3317;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 system-ui,sans-serif;padding:14px}
+h1{font-size:20px;margin:0 0 2px}.s{color:var(--mu);font-size:12px;margin:0 0 12px}
+.c{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:12px}
+label{font-size:12px;color:var(--mu);display:block;margin:6px 0 3px}
+select,input[type=range]{width:100%}select{padding:8px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{padding:5px 10px;border:1px solid var(--bd);border-radius:99px;font-size:12px;cursor:pointer;background:var(--card);color:var(--tx)}.chip.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px}.k{border:1px solid var(--bd);border-radius:10px;padding:8px}.k b{display:block;font-size:16px;color:var(--ok)}.k span{font-size:11px;color:var(--mu)}
+.w{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:12px;white-space:nowrap}th,td{padding:6px 8px;text-align:right;border-bottom:1px solid var(--bd)}th:first-child,td:first-child{text-align:left}th{color:var(--mu);font-weight:600}
+.r{position:relative;display:inline-block;min-width:70px;padding:1px 6px;font-weight:600}.r i{position:absolute;left:0;top:0;bottom:0;background:var(--bar);z-index:0;border-radius:4px}.r em{position:relative;font-style:normal;z-index:1}
+h2{font-size:15px;margin:0 0 8px}body{font-size:15px}.chip{padding:8px 13px}select{font-size:16px!important}
+input[type=text]{width:100%;padding:11px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-size:16px}
+.o{border:1px solid var(--bd);border-radius:12px;padding:10px;margin-bottom:8px}.o.best{border-color:var(--ok);box-shadow:0 0 0 1px var(--ok)}
+.oh{display:flex;justify-content:space-between;gap:6px;align-items:flex-start;margin-bottom:8px}.oh b{font-size:13px}
+.bd2{background:var(--ok);color:#fff;border-radius:99px;padding:2px 8px;font-size:11px;white-space:nowrap}
+.og{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;font-size:14px}.og span{display:block;font-size:11px;color:var(--mu)}.r2{margin-top:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.o,.k,.n{user-select:text;-webkit-user-select:text}.cp{margin-left:auto;padding:7px 12px;border:1px solid var(--ac);color:var(--ac);background:transparent;border-radius:8px;font-size:13px}.ca{float:right;padding:5px 10px;border:1px solid var(--ac);color:var(--ac);background:transparent;border-radius:8px;font-size:12px}[hidden]{display:none!important}textarea{width:100%;min-height:120px;padding:10px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:12px/1.4 ui-monospace,monospace}.sw{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--tx);padding:7px 0;margin:0}.sw input{width:22px;height:22px;accent-color:var(--ac);flex:none}.sw small{color:var(--mu);font-size:12px}#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:8px 14px;border-radius:99px;font-size:13px;opacity:0;transition:.2s;pointer-events:none;z-index:9}.n{font-size:11px;color:var(--mu);margin-top:6px}
+</style></head><body>
+<h1>Bunga Kredit Mitsubishi</h1>
+<p class="s">Estimasi bunga dari OTR, TDP & angsuran di 6 brosur leasing (Mandiri Tunas, CIMB Niaga, Dipo Star).</p>
+<button class="ca" id="adb" style="float:none;margin:0 0 10px" onclick="$('adm').hidden=!$('adm').hidden">⚙️ Admin</button>
+<div class="c" id="adm" hidden><h2>⚙️ Admin data</h2><div class="n" id="ast" style="margin:0 0 8px">Siap. Parse PDF/foto dengan Claude memakai prompt di bawah, lalu tempel hasil JSON-nya.</div>
+<label>1) Hasil parse PROGRAM ANGSURAN (JSON)</label><textarea id="ap" placeholder="[{...}]"></textarea>
+<div class="r2"><button class="cp" style="margin:0" onclick="applyProg()">Terapkan program</button><button class="ca" style="float:none" onclick="cpT(promptProg())">Salin prompt parse</button></div>
+<label>2) Hasil parse DISKON DEALER & SUBSIDI AREA (JSON)</label><textarea id="ad" placeholder="{...}"></textarea>
+<div class="r2"><button class="cp" style="margin:0" onclick="applyDisc()">Terapkan diskon</button><button class="ca" style="float:none" onclick="cpT(promptDisc())">Salin prompt parse</button></div>
+<div class="n">Program dengan id sama diganti seluruhnya. Daftar dealer yang ditempel menggantikan seluruh daftar diskon dealer lama.</div>
+<label>Program terpasang</label><div id="apl"></div>
+<div class="r2"><button class="ca" style="float:none" onclick="cpT(JSON.stringify(CFG))">Salin pengaturan</button><button class="ca" style="float:none" id="rsb" onclick="resetCfg()">Reset ke bawaan</button></div></div>
+<div class="c">
+<label>Unit</label><select id="un"></select><label>Sub tipe</label><select id="m"></select>
+<label>Tenor (bulan)</label><div class="chips" id="t"></div>
+<label>Urutkan</label><select id="o"><option value="f">Bunga flat terendah</option><option value="d">DP terkecil</option><option value="a">Angsuran terkecil</option><option value="n">Tenor terpendek</option><option value="t">Total bayar terendah</option></select>
+<label>Asumsi admin+asuransi di dalam TDP: <b id="kv"></b> dari OTR</label><input type="range" id="k" min="0" max="6" step="0.5" value="2.5">
+</div>
+<div class="c"><h2>🎨 Warna & varian (opsional)</h2><label class="sw"><input type="checkbox" id="dd3"><span>Warna putih <small id="dv3"></small></span></label><label class="sw"><input type="checkbox" id="dd4"><span>Premium Package <small id="dv4"></small></span></label><div class="n">Biaya tambahan menaikkan OTR dan dihitung sebagai tambahan TDP (dibayar di awal). Angsuran brosur tidak berubah. Model Premium yang sudah terpisah (Destinator Ultimate Premium, Xforce Premium ICE/HEV Premium) sudah termasuk paketnya.</div></div>
+<div class="c"><h2>🏷️ Diskon (opsional)</h2><label class="sw"><input type="checkbox" id="dd1"><span>Diskon dealer <small id="dv1"></small></span></label><label>Area (untuk subsidi leasing)</label><select id="ar"></select><label class="sw"><input type="checkbox" id="dd2"><span>Subsidi leasing (MTF/MUF) <small id="dv2"></small></span></label><div class="n">Diskon dipotong dari TDP dan total bayar; angsuran & bunga tidak berubah. Subsidi hanya untuk paket Mandiri Tunas (MTF) & Mandiri Utama (MUF). Dipo & CIMB tidak ada subsidi. Adira/MyBank belum ada datanya.</div></div>
+<div class="c"><h2>🧮 Simulasi sendiri</h2><label>DP murni (Rp)</label><input type="text" id="cd" inputmode="numeric" placeholder="mis. 70.000.000"><label>Angsuran per bulan (Rp) — kosongkan untuk perkiraan</label><input type="text" id="ca" inputmode="numeric" placeholder="mis. 7.000.000"><label>Tenor: <b id="ctv"></b> bulan</label><input type="range" id="ct" min="12" max="84" step="12" value="48"><div id="cr" style="margin-top:10px"></div><div class="n">Memakai model yang dipilih di atas. Isi DP + angsuran → keluar bunganya. Isi DP saja → keluar perkiraan angsuran dari bunga pasar di tenor itu.</div></div>
+<div class="g" id="cards" style="margin-bottom:12px"></div>
+<div class="c" style="margin-top:12px"><h2>Rata-rata bunga flat per kelompok DP</h2><div class="w"><table id="bd"></table></div><h2 style="margin-top:12px">Rata-rata bunga flat per tenor</h2><div class="w"><table id="bt"></table></div></div>
+<div class="c"><h2>🎁 Catatan Bonus <button class="ca" onclick="cpT($('bn').innerText)">Salin</button></h2><div id="bn" style="white-space:pre-wrap;font-size:13px;user-select:text;-webkit-user-select:text">BONUS :
+1. KACA FILM V-kool/Solarguard/Uf1 sesuai type unit
+2. SMART SILVER GRATIS SERVICE 50.000 KM / 4 TAHUN
+- FREE JASA SERVICE
+- FREE PENGGANTIAN OLI selama  4THN/50km
+- FREE PENGGANTIAN SPAREPART
+- FREE PENGANTIAN AKI MOBIL SELAMA 2 TAHUN
+3. PLAT JS ( JALAN SEMENTARA ) RESMI POLDA & BISA DI PAKAI ALL JATIM
+4. COVER PLAT
+5. P 3 K
+6. GANTUNGAN KUNCI
+7. KARPET SET BERLOGO
+8. VOUCHER FREE ANTI KARAT & NANO COATING SENILAI Rp. 1.000.000
+9. Apar
+10. Tas Mitsubishi
+11. Garansi aki 2thn</div></div>
+<div class="c"><h2>Semua opsi <button class="ca" onclick="cp(-1)">Salin semua</button></h2><div id="tb"></div>
+<div class="n">Flat = (total angsuran − pokok) ÷ pokok ÷ tahun. Efektif = IRR bulanan × 12. Pokok = OTR − DP murni; DP murni = TDP − angsuran pertama (skema ADDM) − asumsi biaya. TDP brosur sudah termasuk admin & asuransi, jadi ini <b>perkiraan</b>, bukan angka resmi leasing. Geser asumsi biaya untuk menyesuaikan.</div></div>
+<script>
+const MD={xu:'Xpander Ultimate CVT',xg:'Xpander GLS MT',xf:'Xforce Ultimate ICE',xh:'Xforce HEV',de:'Destinator Exceed',pj:'Pajero Sport Dakar 4x2 AT'};
+const PG={mt:'Mandiri Tunas DP Murah (Nov)',ci:'CIMB Niaga Regular (20-29 Nov)',dc:'Dipo DP Ringan C (Sep)',db:'Dipo Bunga Ringan B (Sep)',d0:'Dipo Bunga 0% DP55-65% (Sep/Okt)',dx:'Dipo Xforce DP15% (Okt)',dy:'Dipo Xforce DP20% (Okt)'};
+const R=[];const A=(p,m,o,s,d)=>R.push({p,m,o:o*1e3,s,d:d.split(';').map(x=>x.split(',').map(Number))});
+const MT='12,@a,@d;24,@b,@d';
+A('mt','xu',351000,'B','12,26072,73450;24,13530,73450;36,9359,73450;48,7417,73450;60,6370,73450;72,5976,73450;84,5450,73450');
+A('mt','xg',277500,'B','12,20614,58750;24,10698,58750;36,7400,58750;48,5872,58750;60,5050,58750;72,4743,58750;84,4330,58750');
+A('mt','xf',400500,'B','12,29512,83350;24,15320,83350;36,10594,83350;48,8396,83350;60,7211,83350;72,6764,83350;84,6171,83350');
+A('mt','xh',461500,'B','12,34008,95550;24,17638,95550;36,12200,95550;48,9668,95550;60,8303,95550;72,7789,95550;84,7105,95550');
+A('mt','de',427500,'B','12,31501,88750;24,16348,88750;36,11308,88750;48,8962,88750;60,7696,88750;72,7220,88750;84,6586,88750');
+A('mt','pj',696000,'B','12,51284,142850;24,26602,142850;36,18385,142850;48,14566,142850;60,12500,142850;72,11722,142850;84,10685,142850');
+A('ci','xu',351000,'M','11,25355,107364;23,13123,99377;35,8979,97495.5;47,7156,98478;59,6087,100073.5');
+A('ci','xg',277500,'M','11,20046,86413;23,10375,80456;35,7099,79155.5;47,5658,80468;59,4812,82243.5');
+A('ci','xf',399000,'M','11,28823,121048;23,14917,111734;35,10207,109474.5;47,8134,110430;59,6919,112085.5');
+A('ci','de',427500,'M','11,30881,126393;23,15983,116292;35,10936,113806.5;47,8715,114748;59,7413,116436.5');
+A('ci','pj',680500,'M','11,49157,196870;23,25442,179433;35,17408,174643.5;47,13873,175166;59,11800,176897.5');
+A('dc','xu',351000,'B','12,26741,59186;24,14453,61274;36,10324,63064;48,8453,67838;60,7470,71418;72,6974,88090;84,6707,88090');
+A('dc','xg',277500,'B','12,21143,47598;24,11428,49249;36,8164,50665;48,6685,54439;60,5908,57269;72,5516,70450;84,5342,70450');
+A('dc','de',427500,'M','11,31750,110876;23,16933,98966;35,12045,97712;47,9861,100978;59,8696,99814;71,8636,90669');
+A('dc','pj',680500,'M','11,50540,163696;23,27025,145675;35,19116,147889;47,15517,150363;59,13610,148456');
+A('db','xu',351000,'M','11,23971,109880;23,12776,100229;35,8968,97825;47,7313,98978;59,6428,100901');
+A('db','xg',277500,'M','11,18952,87698;23,10102,80069;35,7091,78169;47,5783,79081;59,5084,80601');
+A('db','de',427500,'M','11,29068,130231;23,15271,119000;35,10666,115250;47,8705,118419;59,7634,119057;71,7081,118504');
+A('db','pj',680500,'M','11,46270,194386;23,24370,173847;35,16920,169119;47,13666,171309;59,11911,179081');
+A('d0','xu',351000,'M','11,13163,215146;23,5372,243755');
+A('d0','xg',277500,'M','11,10407,170649;23,4248,193540');
+A('d0','xf',400500,'M','11,15019,236844;23,7798,234289');
+A('d0','xh',461500,'M','11,13461,315986;23,6943,316129');
+A('d0','de',427500,'M','11,12469,292894;23,6766,293465');
+A('d0','pj',680500,'M','11,31190,339965;23,10236,457602');
+A('dx','xf',400500,'M','12,29261,66952;24,15474,67633;36,10782,69285;48,8739,72689;60,7644,74391;72,7025,76094');
+A('dx','xh',461500,'M','12,34423,118743;24,18478,105741;36,13117,103321;48,10745,104873;60,9500,107550');
+A('dy','xh',461500,'M','12,31518,139490;24,16669,126487;36,11619,123283;48,9477,124833;60,8331,128302');
+Object.assign(MD,{dn:'Destinator 55th Anniversary',du:'Destinator Ultimate Premium',dt:'Destinator Ultimate',dg:'Destinator GLS',p1:'Pajero Dakar Ultimate 4x4 AT',p2:'Pajero Dakar Ultimate 4x2 AT',pa:'Pajero Exceed 4x2 AT',pm:'Pajero Exceed 4x2 MT',pg:'Pajero GLX 4x4 MT',xm:'Xpander Ultimate MT',xc:'Xpander Exceed Tourer CVT',xt:'Xpander Exceed Tourer MT',xs:'Xpander GLS CVT',xr:'Xpander Cross Premium CVT',xx:'Xpander Cross MT',xe:'Xforce Exceed ICE',xp:'Xforce Premium ICE',xv:'Xforce HEV Ultimate',xw:'Xforce HEV Premium',t1:'Triton Ultimate 4x4 AT',t2:'Triton Exceed 4x4 MT',t3:'Triton GLS 4x4 MT',t4:'Triton HDX MT'});
+const T7=[12,24,36,48,60,72,84],T6=[11,23,35,47,59,71],T5=T6.slice(0,5),T2=[11,23],X6=[12,24,36,48,60,72];
+const Q=(p,m,o,s,ts,as,ds)=>{ds=String(ds).split(',');R.push({p,m,o:o*1e3,s,d:as.split(',').map((a,i)=>[ts[i],+a,+ds[ds.length>1?i:0]])})};
+// Mandiri
+Q('mt','p1',798100,'B',T7,'58802,30502,21083,16700,14333,13442,12253',163270);
+Q('mt','p2',733500,'B',T7,'54045,28034,19378,15350,13174,12353,11262',150350);
+Q('mt','pa',612000,'B',T7,'45096,23389,16167,12806,10992,10307,9397',126050);
+Q('mt','pm',596500,'B',T7,'43956,22798,15759,12483,10714,10046,9159',122950);
+Q('mt','pg',621500,'B',T7,'45797,23752,16419,13005,11163,10467,9543',127950);
+Q('mt','dt',487500,'B',T7,'35919,18634,12885,10214,8769,8229,7504',100750);
+Q('mt','dg',402500,'B',T7,'29661,15393,10647,8438,7247,6798,6200',83750);
+Q('mt','xr',379000,'B',T7,'28147,14612,10104,8010,6877,6453,5885',79050);
+Q('mt','xm',336000,'B',T7,'24959,12953,8960,7100,6096,5721,5217',70450);
+Q('mt','xc',305500,'B',T7,'22689,11779,8145,6455,5544,5201,4743',64350);
+Q('mt','xt',296000,'B',T7,'21991,11413,7892,6257,5372,5039,4596',62450);
+Q('mt','xs',286500,'B',T7,'21285,11046,7638,6056,5199,4877,4450',60550);
+Q('mt','xe',389500,'B',T7,'28933,15015,10386,8231,7069,6631,6047',81150);
+Q('mt','t1',574500,'B',T7,'42335,21957,15178,12022,10319,9676,8822',118550);
+Q('mt','t2',540500,'B',T7,'39828,20657,14279,11316,9718,9117,8316',111750);
+Q('mt','t3',496000,'B',T7,'36550,18956,13111,10391,8923,8371,7636',102450);
+Q('mt','t4',472500,'B',T7,'34815,18061,12489,9900,8500,7976,7274',97750);
+// CIMB
+Q('ci','du',517500,'M',T5,'37383,19348,13238,10550,8974','151465,138613,135417.5,136311,138110.5');
+Q('ci','dt',487500,'M',T5,'35215,18226,12471,9939,8454','143107,131101,128142.5,129052,130814.5');
+Q('ci','dg',402500,'M',T5,'29075,15048,10297,8206,6980','119428,110018,107731.5,108687,110345.5');
+Q('ci','xm',336000,'M',T5,'24272,12562,8595,6850,5827','103088,95515,93751.5,94743,96320.5');
+Q('ci','xc',305500,'M',T5,'22069,11422,7815,6228,5298','94395,87664,86142.5,87149,88987.5');
+Q('ci','xt',296000,'M',T5,'21382,11067,7572,6035,5133','91685,85217,83769.5,84781,86598.5');
+Q('ci','xs',286500,'M',T5,'20696,10712,7329,5841,4968','88977,82772,81400.5,82417,84213.5');
+Q('ci','p1',795000,'M',T5,'57428,29722,20337,16207,13786','228766,208107,202363.5,202776,204603.5');
+Q('ci','p2',733500,'M',T5,'52985,27423,18764,14954,12719','211634,192706,187474.5,187946,189721.5');
+Q('ci','pa',612000,'M',T5,'44209,22881,15656,12477,10613','177788,162278,158061.5,158648,160562.5');
+Q('ci','pm',596500,'M',T5,'43089,22301,15259,12161,10344','173471,158397,154309.5,154912,156806.5');
+Q('ci','pg',621500,'M',T5,'44895,23236,15899,12670,10777','180436,164659,160363.5,160941,162624.5');
+Q('ci','xr',379000,'M',T5,'27378,14170,9695,7727,6572','115347,106586,104483.5,105452,107081.5');
+Q('ci','xe',388000,'M',T5,'28028,14506,9926,7910,6728','117912,108902,106728.5,107691,109331.5');
+Q('ci','xp',424000,'M',T5,'30628,15852,10847,8644,7353','125417,115413,112957.5,113900,115585.5');
+Q('ci','xv',445000,'M',T5,'32145,16637,11384,9072,7717','131267,120682,118059.5,118992,120702.5');
+Q('ci','xw',470000,'M',T5,'33951,17572,12023,9582,8150','138231,126956,124135.5,125056,126795.5');
+// Dipo C (Sep)
+Q('dc','dn',520500,'M',T6,'38657,20616,14566,11851,10393,10323','134137,119635,118010,121931,120473,109342');
+Q('dc','du',517500,'M',T6,'38435,20497,14482,11783,10333,10263','133387,118969,117352,121251,119801,108735');
+Q('dc','dt',487500,'M',T6,'36207,19309,13643,11101,9791,9725','125883,112301,110779,114452,113142,102717');
+Q('dc','dg',402500,'M',T6,'29894,16058,11421,9349,8244,8186','104623,93524,92309,95369,94264,85653');
+Q('dc','p1',795000,'M',T5,'59044,31571,22331,18126,15898','199754,178701,181286,184177,181949');
+Q('dc','p2',733500,'M',T5,'54477,29129,20604,16725,14669','184607,165183,167568,170236,168180');
+Q('dc','pa',612000,'M',T5,'45453,24305,17192,13956,12241','154682,138476,140467,142693,140978');
+Q('dc','pm',596500,'M',T5,'44302,23690,16757,13603,11931','150865,135069,137010,139179,137507');
+Q('dc','pg',621500,'M',T5,'46159,24682,17459,14172,12431','157022,140564,142586,144846,143104');
+Q('dc','xm',336000,'B',T7,'25598,13836,9883,8092,7151,6676,6421','56821,58820,60534,65103,68530,84490,84490');
+Q('dc','xc',305500,'B',T7,'23276,12581,8987,7359,6503,6072,5839','52013,53830,55388,59543,62659,77170,77170');
+Q('dc','xt',296000,'B',T7,'22552,12190,8708,7130,6301,5883,5658','50515,52276,53786,57811,60830,74890,74890');
+Q('dc','xs',286500,'B',T7,'21829,11799,8429,6902,6099,5695,5477','49017,50722,52183,56079,59002,72610,72610');
+Q('dc','xr',379000,'B',T7,'28873,15605,11146,9126,8065,7529,7240','63600,65855,67788,72942,76808,94810,94810');
+// Dipo B (Sep)
+Q('db','dn',520500,'M',T6,'35391,18592,12893,10454,9113,8455','157703,144027,139369,143176,143917,143259');
+Q('db','du',517500,'M',T6,'35187,18485,12819,10394,9060,8406','156817,143219,138588,142374,143110,142456');
+Q('db','dt',487500,'M',T6,'33147,17414,12076,9792,8588,7968','147955,135146,130784,134349,135096,134475');
+Q('db','dg',402500,'M',T6,'27368,14488,10118,8257,7240,6715','122846,112381,108816,111785,112378,111853');
+Q('db','p1',795000,'M',T5,'54325,28663,20097,16079,14031','235878,213396,204830,207172,205124');
+Q('db','p2',733500,'M',T5,'50123,26446,18543,14836,12946','217937,197194,189291,191452,189562');
+Q('db','pa',612000,'M',T5,'41612,21918,15217,12291,10713','182283,163812,159560,161530,168520');
+Q('db','pm',596500,'M',T5,'40559,21363,14832,11980,10442','177767,159764,155619,157539,164352');
+Q('db','pg',621500,'M',T5,'42258,22258,15453,12481,10879','185051,166294,161975,163976,171075');
+Q('db','xm',336000,'M',T5,'22947,12230,8585,7001,6154','105353,96114,93813,94917,96758');
+Q('db','xc',305500,'M',T5,'20864,11120,7806,6366,5596','96148,87749,85657,86660,88334');
+Q('db','xt',296000,'M',T5,'20215,10775,7564,6168,5422','93281,85143,83116,84089,85711');
+Q('db','xs',286500,'M',T5,'19567,10429,7321,5971,5249','90414,82537,80575,81517,83087');
+Q('db','xr',379000,'M',T5,'25884,13794,9683,7896,6940','118330,107909,105313,106558,108634');
+// Bunga 0% DP55-65%
+Q('d0','dn',520500,'M',T2,'15182,8237','363390,356446');Q('d0','du',517500,'M',T2,'15094,8190','361319,354414');
+Q('d0','dt',487500,'M',T2,'12188,7715','355988,334098');Q('d0','dg',402500,'M',T2,'11740,6480','275915,276643');
+Q('d0','p1',795000,'M',T2,'23188,12579','551651,543733');Q('d0','p2',733500,'M',T2,'21394,11606','509181,501977');
+Q('d0','pa',612000,'M',T2,'17850,9685','425277,419482');Q('d0','pm',596500,'M',T2,'17398,9439','414574,408958');
+Q('d0','pg',621500,'M',T2,'18128,9835','431838,425932');Q('d0','xr',379000,'M',T2,'14213,5800','232097,262884');
+Q('d0','xm',336000,'M',T2,'12600,5143','206065,233507');Q('d0','xc',305500,'M',T2,'17821,5313','118890,198031');
+Q('d0','xt',296000,'M',T2,'17267,5148','115316,191996');Q('d0','xs',286500,'M',T2,'10744,4386','176098,199689');
+Q('d0','xe',389500,'M',T2,'14607,7584','230432,230481');
+Q('dx','xe',389500,'M',X6,'28673,15160,10562,8560,7486,6880','65157,65819,67425,70735,72391,74046');
+// Xpander Cross MT = harga & cicilan sama dgn Xpander Ultimate CVT
+R.filter(x=>x.m=='xu').forEach(x=>R.push({...x,m:'xx'}));
+// Mandiri Utama Finance (MUF) 36/48/60 bln
+PG.mu='Mandiri Utama Finance (MUF)';Object.assign(MD,{t5:'Triton SC HDX 4x4 MT',t6:'Triton SC GLX 4x2 MT',xq:'Xpander Cross Premium 2Tone CVT',xd:'Xforce Ultimate DS (Infinite Xcitement)'});
+const U=[36,48,60];
+Q('mu','du',512500,'B',U,'14852,12066,10469',103415);Q('mu','dt',482500,'B',U,'13992,11367,9863',97415);
+Q('mu','de',422500,'B',U,'12279,9976,8655','85015,85015,85415');Q('mu','dg',402500,'B',U,'11705,9509,8250',81015);
+Q('mu','p1',790000,'B',U,'22797,18512,16054',158915);Q('mu','p2',728500,'B',U,'21035,17081,14813',146615);
+Q('mu','pj',675500,'B',U,'19516,15848,13743',136015);Q('mu','pa',612000,'B',U,'17696,14370,12467',123315);
+Q('mu','pm',596500,'B',U,'17252,14009,12154',120215);Q('mu','pg',616500,'B',U,'17825,14474,12552',124215);
+Q('mu','t1',563500,'B',U,'16306,13248,11494',113615);Q('mu','t2',529500,'B',U,'15339,12462,10813',106815);
+Q('mu','t3',481000,'B',U,'13949,11333,9832',97115);Q('mu','t4',458500,'B',U,'13312,10815,9383','92215,92615,92615');
+Q('mu','t5',409000,'B',U,'11891,9661,8382','82315,82315,82715');Q('mu','t6',331000,'B',U,'9727,7903,6856',66715);
+Q('mu','xu',351000,'B',U,'10306,8372,7264',70715);Q('mu','xx',351000,'B',U,'10306,8372,7264',70715);
+Q('mu','xm',336000,'B',U,'9872,8020,6958',67715);Q('mu','xc',305000,'B',U,'8975,7292,6333',61515);
+Q('mu','xt',296000,'B',U,'8715,7080,6150',59715);Q('mu','xs',285500,'B',U,'8411,6842,5943',57615);
+Q('mu','xg',276000,'B',U,'8137,6619,5749',55715);Q('mu','xq',382500,'B',U,'11216,9113,7906',77015);
+Q('mu','xr',379000,'B',U,'11115,9030,7835',76315);Q('mu','xd',432500,'B',U,'12565,10209,8857','87015,87015,87415');
+const $=i=>document.getElementById(i),f=n=>Math.round(n).toLocaleString('id-ID'),jt=n=>(n/1e6).toFixed(1).replace('.',',')+' jt',pc=n=>n.toFixed(1).replace('.',',')+'%';
+function irr(P,a,n,due){if(P>=a*n)return 0;let lo=0,hi=.1;for(let i=0;i<60;i++){const r=(lo+hi)/2,pv=a*(1-Math.pow(1+r,-n))/r*(due?1+r:1);pv>P?lo=r:hi=r}return(lo+hi)/2}
+function calc(k){const o=[];R.forEach(x=>x.d.forEach(([t,a,d])=>{a*=1e3;d*=1e3;const M=x.s=='M',n=M&&t%2?t+1:t,dp=d-(M?a:0)-k*x.o,P=x.o-dp;o.push({...x,t:n,a,d,dp:dp/x.o*100,fl:Math.max(0,(a*n-P)/P/(n/12)*100),ef:irr(P,a,n,M)*1200,tot:d+a*(M?n-1:n)-dsc(x)[0]-dsc(x)[1]+exr(x),ex:exr(x),ds:dsc(x)[0],sb:dsc(x)[1]})}));return o}
+const GR={'Xpander':['xu','xm','xc','xt','xs','xg'],'Xpander Cross':['xr','xq','xx'],'Xforce':['xf','xe','xp','xh','xv','xw','xd'],'Destinator':['dn','du','dt','de','dg'],'Pajero Sport':['p1','p2','pj','pa','pm','pg'],'Triton':['t1','t2','t3','t4','t5','t6']};
+Object.keys(GR).forEach(k=>$('un').add(new Option(k,k)));
+function fillSub(){$('m').innerHTML='';GR[$('un').value].forEach(k=>$('m').add(new Option(MD[k].replace(/^(Xpander Cross|Xpander|Xforce|Destinator|Pajero Sport|Pajero|Triton)\s*/,'')||MD[k],k)))}
+fillSub();$('un').onchange=()=>{fillSub();up()};
+let tn='all';
+function chips(){const ts=['all',12,24,36,48,60,72,84];$('t').innerHTML=ts.map(t=>`<span class="chip ${t==tn?'on':''}" onclick="tn='${t}';up()">${t=='all'?'Semua':t}</span>`).join('')}
+function avg(a,g){return a.length?a.reduce((s,x)=>s+x[g],0)/a.length:null}
+function up(){chips();const k=+$('k').value/100;$('kv').textContent=pc(k*100);
+let a=calc(k).filter(x=>x.m==$('m').value);const all=a;
+if(tn!='all')a=a.filter(x=>x.t==tn||(tn==60&&x.t==60)||(tn==12&&x.t==12));
+const o=$('o').value,key={f:'fl',d:'dp',a:'a',n:'t',t:'tot'}[o];a.sort((x,y)=>x[key]-y[key]);
+const mx=Math.max(...a.map(x=>x.fl),1);const bestT={};all.forEach(x=>{bestT[x.t]=Math.min(bestT[x.t]??1e18,x.tot)});sim(all);const mm=$('m').value;$('dv1').textContent=DC[mm]?'· Rp '+f(DC[mm]*1e6):'· tidak ada di daftar';$('dv2').textContent=sub(mm)?'· Rp '+f(sub(mm)*1e6)+' (paket MTF & MUF)':'· tidak ada untuk model ini';$('dv3').textContent=WCv[mm]?'· +Rp '+f(WCv[mm]*1e6):'· tidak ada biaya';$('dv4').textContent=PKv[mm]?'· +Rp '+f(PKv[mm]*1e6):'· tidak berlaku untuk model ini';
+if(a.length){const b=a[0],lf=[...a].sort((x,y)=>x.fl-y.fl)[0],ld=[...a].sort((x,y)=>x.dp-y.dp)[0],la=[...a].sort((x,y)=>x.a-y.a)[0];
+$('cards').innerHTML=[['Bunga terendah',pc(lf.fl)+' flat',PG[lf.p]+' · '+lf.t+' bln · DP '+pc(lf.dp)],['DP terkecil',pc(ld.dp),PG[ld.p]+' · '+ld.t+' bln'],['Angsuran terkecil',jt(la.a),PG[la.p]+' · '+la.t+' bln']].map(c=>`<div class="k"><span>${c[0]}</span><b>${c[1]}</b><span>${c[2]}</span></div>`).join('')}else $('cards').innerHTML='<div class="k">Tidak ada data untuk tenor ini.</div>';
+const bk=[['DP < 25%',x=>x.dp<25],['DP 25–50%',x=>x.dp>=25&&x.dp<50],['DP ≥ 50%',x=>x.dp>=50]];
+$('bd').innerHTML='<tr><th>Kelompok</th><th>Opsi</th><th>Flat</th><th>Efektif</th></tr>'+bk.map(([l,fn])=>{const s=all.filter(fn);return s.length?`<tr><td>${l}</td><td>${s.length}</td><td>${pc(avg(s,'fl'))}</td><td>${pc(avg(s,'ef'))}</td></tr>`:`<tr><td>${l}</td><td>0</td><td>-</td><td>-</td></tr>`}).join('');
+const ts=[...new Set(all.map(x=>x.t))].sort((x,y)=>x-y);
+$('bt').innerHTML='<tr><th>Tenor</th><th>Opsi</th><th>Flat</th><th>Efektif</th><th>Angsuran rata²</th></tr>'+ts.map(t=>{const s=all.filter(x=>x.t==t);return `<tr><td>${t} bln</td><td>${s.length}</td><td>${pc(avg(s,'fl'))}</td><td>${pc(avg(s,'ef'))}</td><td>${jt(avg(s,'a'))}</td></tr>`}).join('');
+CUR=a;$('tb').innerHTML=a.map((x,i)=>{const bt=x.tot==bestT[x.t];return `<div class="o${bt?' best':''}"><div class="oh"><b>${PG[x.p]}${expi(x.p)}</b>${bt?'<span class="bd2">🏆 Best price '+x.t+' bln</span>':''}</div><div class="og"><div><span>Tenor</span>${x.t} bln</div><div><span>DP (murni, estimasi)</span>Rp ${f(x.dp*x.o/100)} (${pc(x.dp)})</div><div><span>Angsuran/bln</span>Rp ${f(x.a)}</div><div><span>TDP (bayar awal)</span>Rp ${f(x.d)}</div><div><span>Total bayar${x.ds+x.sb?' (setelah diskon)':''}</span>Rp ${f(x.tot)}</div><div><span>OTR${x.ex?' (+warna/varian)':''}</span>Rp ${f(x.o+x.ex)}</div>${x.ex?`<div style="grid-column:1/3"><span>Tambahan warna/varian (masuk TDP)</span>Rp ${f(x.ex)}</div>`:''}${x.ds+x.sb?`<div style="grid-column:1/3;color:var(--ok)"><span>Diskon</span>Dealer Rp ${f(x.ds)}${x.sb?' + subsidi Rp '+f(x.sb):''} = Rp ${f(x.ds+x.sb)}<br>TDP jadi Rp ${f(x.d+x.ex-x.ds-x.sb)}</div>`:''}</div><div class="r2"><span class="r"><i style="width:${x.fl/mx*100}%"></i><em>Flat ${pc(x.fl)}</em></span> <span class="n">efektif ${pc(x.ef)}</span><button class="cp" onclick="cp(${i})">Salin</button></div></div>`}).join('')}
+let CUR=[];
+const DC={xr:30,xx:23,xu:29.5,xm:21,xt:21,xc:22,xg:16,xs:16,pj:56,p1:56,pa:48,pm:40,dt:35,du:35,dg:32,de:32,xf:10,xe:10,xp:10,xh:5,xv:5,xw:5,t1:15,t4:10,t3:10},SBK={xu:0,xq:0,xg:0,xm:0,xc:0,xt:0,xs:0,xr:0,xx:0,pj:1,p1:1,p2:1,pa:1,pm:1,pg:1};
+const AR={};['Jabodetabek & Banten','Jawa Barat','Jawa Tengah','Jawa Timur','Bali - NTB','Sumatera Utara','Sumatera Barat','Riau & Kep.Riau','Jambi','Sumatera Selatan','Lampung','Kalimantan','Sulawesi'].forEach(k=>{AR[k]=[4,5];$('ar').add(new Option(k,k))});$('ar').value='Jawa Timur';
+const sub=m=>SBK[m]==null?0:AR[$('ar').value][SBK[m]];
+const WCv={},PKv={dt:30,xf:25,xe:25,xh:25};'xu xg xm xc xt xs xr xx xf xe xp xh xv xw xq xd'.split(' ').forEach(k=>WCv[k]=1.5);'pj p1 p2 pa pm pg'.split(' ').forEach(k=>WCv[k]=3);'dn du dt dg de'.split(' ').forEach(k=>WCv[k]=2.5);
+const exr=x=>($('dd3').checked?(WCv[x.m]||0)*1e6:0)+($('dd4').checked?(PKv[x.m]||0)*1e6:0);
+const dsc=x=>[$('dd1').checked?(DC[x.m]||0)*1e6:0,$('dd2').checked&&(x.p=='mt'||x.p=='mu')?(sub(x.m))*1e6:0];
+const txt=x=>`Unit: ${MD[x.m]}\nProgram: ${PG[x.p]}\nOTR: Rp ${f(x.o+x.ex)}${x.ex?' (termasuk warna/varian Rp '+f(x.ex)+')':''}\nDP: Rp ${f(x.dp*x.o/100)} (${pc(x.dp)})\nTDP: Rp ${f(x.d)}${x.ex?'\nTambahan warna/varian: Rp '+f(x.ex)+'\nTDP + tambahan: Rp '+f(x.d+x.ex):''}\nAngsuran: Rp ${f(x.a)}/bln\nTenor: ${x.t} bulan${x.ds+x.sb?'\nDiskon: Rp '+f(x.ds+x.sb)+' (dealer '+f(x.ds)+(x.sb?' + subsidi '+f(x.sb):'')+')\nTDP setelah diskon: Rp '+f(x.d+x.ex-x.ds-x.sb):''}\nTotal bayar${x.ds+x.sb?' (setelah diskon)':''}: Rp ${f(x.tot)}\nBunga flat (estimasi): ${pc(x.fl)}/thn`;
+function toast(m){let t=$('toast');if(!t){t=document.createElement('div');t.id='toast';document.body.appendChild(t)}t.textContent=m;t.style.opacity=1;setTimeout(()=>t.style.opacity=0,1600)}
+function fb(t){const e=document.createElement('textarea');e.value=t;e.style.cssText='position:fixed;opacity:0';document.body.appendChild(e);e.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}e.remove();toast(ok?'Tersalin ✓':'Gagal, tekan lama teks untuk salin')}
+function cpT(t){try{navigator.clipboard.writeText(t).then(()=>toast('Tersalin ✓'),()=>fb(t))}catch(_){fb(t)}}
+function cp(i){const t=i<0?CUR.map(txt).join('\n\n'):txt(CUR[i]);try{navigator.clipboard.writeText(t).then(()=>toast('Tersalin ✓'),()=>fb(t))}catch(_){fb(t)}}
+const num=s=>+String(s).replace(/\D/g,'');
+const NM={};Object.keys(MD).forEach(k=>NM[MD[k].toLowerCase()]=k);
+const BR=R.slice(),BPG={...PG},BDC={...DC},BAR=JSON.parse(JSON.stringify(AR)),PGE={mt:'2026-11-30',ci:'2026-11-29',dc:'2026-09-30',db:'2026-09-30',d0:'2026-09-30',dx:'2026-10-31',dy:'2026-10-31'},BPGE={...PGE};
+let CFG={programs:{},dealer:null,subsidi:null},dbd=null,rs=0;
+const clean=s=>String(s).replace(/[<>&"'`]/g,'');
+function expi(p){return PGE[p]?(new Date()>new Date(PGE[p]+'T23:59:59')?' <span style="color:#e03131;font-size:11px">⚠️ kedaluwarsa '+PGE[p]+'</span>':' <small>s/d '+PGE[p]+'</small>'):''}
+function applyCfg(){R.length=0;R.push(...BR);Object.keys(PG).forEach(k=>delete PG[k]);Object.assign(PG,BPG);Object.keys(PGE).forEach(k=>delete PGE[k]);Object.assign(PGE,BPGE);
+Object.keys(CFG.programs).forEach(id=>{const p=CFG.programs[id];for(let i=R.length-1;i>=0;i--)if(R[i].p==id)R.splice(i,1);PG[id]=p.nama;PGE[id]=p.berlaku||'';p.rows.forEach(r=>R.push(r))});
+Object.keys(DC).forEach(k=>delete DC[k]);Object.assign(DC,CFG.dealer||BDC);
+Object.keys(BAR).forEach(a=>AR[a]=BAR[a]);Object.keys(CFG.subsidi||{}).forEach(a=>{if(!AR[a])$('ar').add(new Option(a,a));AR[a]=CFG.subsidi[a]});renderAdm()}
+function renderAdm(){$('apl').innerHTML=Object.keys(PG).map(id=>`<div class="n" style="margin:3px 0"><b>${id}</b> · ${PG[id]} · ${PGE[id]?'s/d '+PGE[id]:'tanpa tanggal'} · ${R.filter(x=>x.p==id).length} baris${CFG.programs[id]?' · <b>diperbarui</b> <a href="#" data-id="'+id+'" onclick="delProg(this.dataset.id);return false">hapus</a>':''}</div>`).join('')}
+function delProg(id){delete CFG.programs[id];saveCfg()}
+async function saveCfg(bad){applyCfg();const s=JSON.stringify(CFG);try{localStorage.setItem('cfg',s)}catch(_){}
+let m='Tersimpan';if(dbd){try{await dbd.doc('cfg/main').set({json:s});m+=' & dibagikan ke tim'}catch(e){m+=' (hanya di HP ini; gagal simpan bersama: '+(e.code||e.message)+')'}}else m+=' (hanya di HP ini)';
+$('ast').textContent=m+(bad&&bad.length?' · dilewati: '+bad.join(', '):'');up()}
+function applyProg(){try{const j=JSON.parse($('ap').value),bad=[];
+(Array.isArray(j)?j:[j]).forEach(pr=>{const id=clean(pr.id).toLowerCase().replace(/[^a-z0-9_]/g,'');if(!id||!pr.nama){bad.push('program tanpa id/nama');return}
+const M=String(pr.skema).toUpperCase().endsWith('M'),rows=[];
+(pr.rows||[]).forEach(r=>{const k=NM[String(r.model).toLowerCase().trim()];if(!k){bad.push(r.model);return}
+const n=(r.tenor||[]).length,td=r.tdp||[];if(!n||r.angsuran.length!=n||(td.length!=n&&td.length!=1)||!(+r.otr>0)||[...r.angsuran,...td,...r.tenor].some(v=>!(+v>0))){bad.push(r.model+' (data tidak lengkap)');return}
+rows.push({p:id,m:k,o:+r.otr,s:M?'M':'B',d:r.tenor.map((t,i)=>[+t,+r.angsuran[i]/1e3,+td[td.length>1?i:0]/1e3])})});
+CFG.programs[id]={nama:clean(pr.nama),berlaku:clean(pr.berlaku||''),rows}});
+saveCfg(bad)}catch(e){$('ast').textContent='JSON tidak valid: '+e.message}}
+function applyDisc(){try{const j=JSON.parse($('ad').value),bad=[];
+if(j.dealer){const d={};Object.keys(j.dealer).forEach(n=>{const k=NM[n.toLowerCase().trim()],v=+j.dealer[n];if(k&&v>=0)d[k]=v/1e6;else bad.push(n)});CFG.dealer=d}
+if(j.subsidi){const s={};Object.keys(j.subsidi).forEach(a=>{const v=j.subsidi[a];s[clean(a)]=[(+v.xpander||0)/1e6,(+v.pajero||0)/1e6]});CFG.subsidi=s}
+saveCfg(bad)}catch(e){$('ast').textContent='JSON tidak valid: '+e.message}}
+function resetCfg(){if(!rs){rs=1;$('rsb').textContent='Yakin? tap lagi';setTimeout(()=>{rs=0;$('rsb').textContent='Reset ke bawaan'},3000);return}rs=0;$('rsb').textContent='Reset ke bawaan';CFG={programs:{},dealer:null,subsidi:null};saveCfg()}
+const unitList=()=>Object.values(MD).map(v=>'- '+v).join('\n');
+const promptProg=()=>['Kamu parser tabel kredit mobil Mitsubishi. Dari PDF/foto terlampir, keluarkan HANYA JSON valid (tanpa markdown, tanpa teks lain) berbentuk:',JSON.stringify([{id:'mt',nama:'Mandiri Tunas DP Murah (Nov 2026)',berlaku:'2026-11-30',skema:'ADDB',rows:[{model:'Xpander Ultimate CVT',otr:351000000,tenor:[12,24,36],angsuran:[26072000,13530000,9359000],tdp:[73450000,73450000,73450000]}]}]),'Aturan:','- Semua angka rupiah penuh tanpa titik/koma. tenor, angsuran, tdp sejajar urutannya. Jika TDP/DP sama untuk semua tenor, cukup 1 angka.','- tdp = total bayar pertama (kolom TDP atau DP). skema = ADDM jika angsuran pertama termasuk TDP, ADDB jika tidak; jika tidak tertulis, tebak dari catatan brosur dan beri tanda ? di akhir nama.','- Satu objek per tabel/paket berbeda (mis. DP 15% dan DP 55% = 2 objek dengan id berbeda). id = huruf kecil/angka singkat.','- berlaku = tanggal terakhir program berlaku (YYYY-MM-DD), kosongkan jika tidak tertulis.','- Tenor ditulis persis seperti brosur (mis. 11, 23, 35 bila ADDM).','- model WAJIB persis salah satu nama pada daftar di bawah. Unit yang tidak ada di daftar JANGAN dikarang: lewati, lalu sebutkan di luar JSON setelahnya.','- Angka yang tidak terbaca jangan ditebak: isi null dan beri tahu saya.','Daftar nama unit:',unitList()].join('\n');
+const promptDisc=()=>['Dari foto/teks terlampir, keluarkan HANYA JSON valid (tanpa markdown, tanpa teks lain) berbentuk:',JSON.stringify({dealer:{'Xpander Ultimate CVT':29500000,'Pajero Sport Dakar 4x2 AT':56000000},subsidi:{'Jawa Timur':{xpander:4000000,pajero:5000000}}}),'Aturan:','- dealer: diskon dealer per unit, rupiah penuh. Satu baris bisa berlaku untuk beberapa unit (mis. "DST Ult, Ult Prem 35jt" = dua unit). Unit yang tidak disebut jangan dimasukkan. Nama unit WAJIB persis dari daftar di bawah.','- subsidi: per area persis seperti tabel; xpander = Xpander & Xpander Cross, pajero = Pajero Sport. Abaikan L300. Jika hanya salah satu bagian (dealer atau subsidi) yang ada di lampiran, hilangkan bagian lainnya.','- Singkatan umum: XP = Xpander, PS = Pajero Sport, DST = Destinator, GLX pada Xpander = GLS. Jika ragu, tulis catatan di luar JSON setelahnya.','Daftar nama unit:',unitList()].join('\n');
+(async()=>{let s=null,ed=true;try{s=localStorage.getItem('cfg')}catch(_){}
+try{if(window.claude){const c=await claude.use('db');if(c){dbd=c;s=null;const sn=await c.doc('cfg/main').get();if(sn.exists)s=sn.data().json;const u=await claude.use('user');ed=u?await u.canEdit():false}}}catch(e){}
+$('adb').hidden=!ed;if(s){try{CFG=JSON.parse(s);applyCfg();up()}catch(e){}}})();
+renderAdm();
+function sim(all){const o=all[0]?all[0].o:0,n=+$('ct').value,dp=num($('cd').value),a=num($('ca').value),E=$('cr');$('ctv').textContent=n;
+if(!dp){E.innerHTML='<div class="n">Isi DP untuk melihat hasil.</div>';return}
+const P=o-dp;if(P<=0){E.innerHTML='<div class="n">DP melebihi OTR.</div>';return}
+const mk=all.filter(x=>x.t==n),h=`<div class="n" style="margin:0 0 8px">OTR ${jt(o)} · DP ${pc(dp/o*100)} · pokok ${jt(P)}</div>`,k=(l,v,s)=>`<div class="k"><span>${l}</span><b>${v}</b><span>${s||''}</span></div>`;
+if(a){const fl=Math.max(0,(a*n-P)/P/(n/12)*100),ef=irr(P,a,n,false)*1200,av=mk.length?avg(mk,'fl'):null,mn=mk.length?Math.min(...mk.map(x=>x.fl)):null;
+E.innerHTML=h+'<div class="g">'+k('Bunga flat/thn',pc(fl),av==null?'':'pasar: rata² '+pc(av)+', terendah '+pc(mn))+k('Efektif/thn',pc(ef))+k('Total bayar',jt(dp+a*n),'DP + '+n+'× angsuran')+k('Total bunga',jt(Math.max(0,a*n-P)),'selama '+n+' bln')+'</div>'}
+else if(mk.length){const fs=mk.map(x=>x.fl),mn=Math.min(...fs),av=avg(mk,'fl'),ang=r=>P*(1+r/100*n/12)/n;
+E.innerHTML=h+'<div class="g">'+k('Angsuran (bunga terendah '+pc(mn)+')','Rp '+f(ang(mn)),'total '+jt(dp+ang(mn)*n))+k('Angsuran (rata² '+pc(av)+')','Rp '+f(ang(av)),'total '+jt(dp+ang(av)*n))+'</div>'}
+else E.innerHTML=h+'<div class="n">Belum ada data tenor '+n+' bulan untuk model ini.</div>'}
+['m','o','k','cd','ca','ct','dd1','dd2','dd3','dd4','ar'].forEach(i=>$(i).oninput=up);$('cd').onchange=$('ca').onchange=function(){this.value=this.value?f(num(this.value)):''};up();
+</script></body></html>
