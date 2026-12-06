@@ -320,6 +320,19 @@ try{if(window.claude){const c=await claude.use('db');if(c){dbd=c;s=null;const sn
 $('adb').hidden=!ed;if(s){try{CFG=JSON.parse(s);applyCfg();up();renderEd()}catch(e){}}})();
 renderAdm();renderEd();
 var QL=[],SL=[];function cpL(w,i){const L=w=='q'?QL:SL;if(L.length)cpT(i<0?L.map(txt).join('\n\n'):txt(L[i]))}
+var EL=[];function txtE(r){return `Unit: ${MD[r.x.m]}\nProgram: ${PG[r.x.p]}\nOTR: Rp ${f(r.x.o+r.x.ex)}\nTDP dibayar: Rp ${f(r.tdp)}\nAngsuran (perkiraan): Rp ${f(r.a)}/bln\nTenor: ${r.n} bulan\nBunga flat dipakai: ${pc(r.x.fl)}/thn\nAlasan: ${whyE(r)}`}
+function whyE(r){const x=r.x,fin=x.d+x.ex-x.ds-x.sb,same=r.md=='q'?Math.abs(r.tdp-fin)<1e3:Math.abs(r.a-x.a)<1e3;
+if(same)return 'Sama dengan angka brosur, bukan perkiraan.';
+return (r.md=='q'?'TDP Rp '+f(r.tdp):'Angsuran Rp '+f(r.a))+' tidak ada di brosur program ini, jadi angka '+(r.md=='q'?'angsuran':'TDP')+' dihitung memakai bunga flat '+pc(x.fl)+'/thn yang diturunkan dari brosur tenor '+r.n+' bln (TDP Rp '+f(x.d)+', angsuran Rp '+f(x.a)+'). Angka resmi bisa beda karena leasing biasanya memberi bunga berbeda untuk DP yang berbeda, dan admin+asuransi di TDP diasumsikan '+pc(r.k*100)+' dari OTR.'+(r.low?' DP murni '+pc(r.dpp)+' di bawah DP brosur program ini (±'+pc(x.dp)+'), jadi bisa ditolak leasing.':'')}
+function cpE(i){if(EL.length)cpT(i<0?EL.map(txtE).join('\n\n'):txtE(EL[i]))}
+function estHtml(all,q,qa,T){EL=[];if(!q&&!qa)return '';const k=+$('k').value/100,r=[];
+all.filter(x=>T=='all'||x.t==T).forEach(x=>{const n=x.t,M=x.s=='M',c=(1+x.fl/100*n/12)/n,base=x.o*(1+k)+x.ex-x.ds-x.sb;let a,tdp;
+if(q){const B=base-q;if(B<=0)return;a=Math.ceil((M?B*c/(1-c):B*c)/1e3)*1e3;tdp=q}else{const B=M?qa*(1-c)/c:qa/c;tdp=base-B;a=qa}
+const dpp=(tdp+x.ds+x.sb-x.ex-k*x.o-(M?a:0))/x.o*100;if(dpp<0||tdp<=0||(q&&qa&&a>qa))return;r.push({x,n,a,tdp,dpp,low:dpp<x.dp-5,md:q?'q':'a',k})});
+r.sort((u,v)=>u.low-v.low||(q?u.a-v.a:u.tdp-v.tdp));EL=r.slice(0,20);
+const H='<h2 style="margin-top:12px">📊 Perkiraan per leasing'+(EL.length?' <button class="ca" onclick="cpE(-1)">Salin semua</button>':'')+'</h2>';
+if(!EL.length)return H+'<div class="n">Tidak ada perkiraan yang masuk filter.</div>';
+return H+'<div class="n" style="margin:0 0 6px">Dihitung dari bunga flat tiap program di brosur, untuk '+(q?'TDP Rp '+f(q):'angsuran Rp '+f(qa))+(r.length>20?'. Ditampilkan 20 dari '+r.length:'')+'. Bukan angka resmi leasing.</div>'+EL.map((r,i)=>`<div class="o"><div class="oh"><b>${PG[r.x.p]}${expi(r.x.p)}</b></div><div class="og"><div><span>Tenor</span>${r.n} bln</div><div><span>Angsuran/bln${q?' (perkiraan)':''}</span><b>Rp ${f(r.a)}</b></div><div><span>TDP dibayar${q?'':' (perkiraan)'}</span><b>Rp ${f(r.tdp)}</b></div><div><span>Bunga flat dipakai</span>${pc(r.x.fl)} · DP murni ${pc(r.dpp)}</div></div><div class="n"${r.low?' style="color:#e03131"':''}>${r.low?'⚠️':'💡'} Alasan: ${whyE(r)}</div><div class="r2"><button class="cp" onclick="cpE(${i})">Salin</button></div></div>`).join('')}
 var QV=null;function doCari(){['qd','qa'].forEach(i=>{const v=num($(i).value);$(i).value=v?f(v):''});QV={q:num($('qd').value),qa:num($('qa').value),t:tn};if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();up();if($('qr').scrollIntoView)$('qr').scrollIntoView({behavior:'smooth',block:'start'})}
 function resetCari(){$('qd').value=$('qa').value='';QV=null;up()}
 function cari(all){const E=$('qr');if(!QV){E.innerHTML='<div class="n">Isi DP dan/atau angsuran, pilih tenor, lalu tekan Cari atau Enter.</div>';return}
@@ -329,6 +342,7 @@ const fin=x=>x.d+x.ex-x.ds-x.sb,x0=all[0],sb0=$('dd2').checked?sub(x0.m)*1e6:0;
 let s=all.filter(x=>(T=='all'||x.t==T)&&(!q||fin(x)<=q)&&(!qa||x.a<=qa));
 s.sort(qa&&!q?(x,y)=>fin(x)-fin(y):(x,y)=>x.a-y.a);
 let h='<div class="k" style="margin-bottom:8px"><span>OTR</span><b>Rp '+f(x0.o+x0.ex)+'</b><span>'+(x0.ex?'Brosur Rp '+f(x0.o)+' + warna/varian Rp '+f(x0.ex):'Harga brosur')+(x0.ds?'<br>Diskon dealer − Rp '+f(x0.ds):'')+(sb0?'<br>Subsidi leasing − Rp '+f(sb0)+' (hanya paket Mandiri Tunas & MUF)':'')+'</span></div>';
+h+=estHtml(all,q,qa,T)+'<h2 style="margin-top:12px">📄 Angka persis brosur</h2>';
 if(!s.length){E.innerHTML=h+'<div class="n">Filter: '+FT+'<br>Tidak ada opsi leasing yang cocok. Coba naikkan DP/angsuran atau pilih tenor lain.</div>';return}
 h+='<div class="n" style="margin:0 0 6px">Filter: '+FT+'<br>Ditemukan '+s.length+' opsi'+(s.length>20?', ditampilkan 20 teratas':'')+'. <button class="ca" style="float:none" onclick="cpL(\'q\',-1)">Salin semua</button></div>';
 QL=s.slice(0,20);E.innerHTML=h+QL.map((x,i)=>{const adj=x.ex||x.ds||x.sb;return `<div class="o"><div class="oh"><b>${PG[x.p]}${expi(x.p)}</b></div><div class="og"><div><span>Tenor</span>${x.t} bln</div><div><span>Angsuran/bln</span><b>Rp ${f(x.a)}</b></div><div><span>TDP brosur</span>Rp ${f(x.d)}</div><div><span>TDP dibayar</span><b>Rp ${f(fin(x))}</b></div></div>${adj?`<div class="n">Rp ${f(x.d)}${x.ex?' + warna/varian '+f(x.ex):''}${x.ds?' − diskon dealer '+f(x.ds):''}${x.sb?' − subsidi '+f(x.sb):''} = Rp ${f(fin(x))}</div>`:''}<div class="r2"><button class="cp" onclick="cpL('q',${i})">Salin</button></div></div>`}).join('')}
