@@ -15,7 +15,8 @@ select,input[type=range]{width:100%}select{padding:8px;border-radius:8px;border:
 .w{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:12px;white-space:nowrap}th,td{padding:6px 8px;text-align:right;border-bottom:1px solid var(--bd)}th:first-child,td:first-child{text-align:left}th{color:var(--mu);font-weight:600}
 .r{position:relative;display:inline-block;min-width:70px;padding:1px 6px;font-weight:600}.r i{position:absolute;left:0;top:0;bottom:0;background:var(--bar);z-index:0;border-radius:4px}.r em{position:relative;font-style:normal;z-index:1}
 h2{font-size:15px;margin:0 0 8px}body{font-size:15px}.chip{padding:8px 13px}select{font-size:16px!important}
-input[type=text]{width:100%;padding:11px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-size:16px}
+.er{border:1px solid var(--bd);border-radius:10px;padding:8px;margin:8px 0}.et{display:grid;grid-template-columns:.7fr 1.2fr 1.2fr auto;gap:6px;align-items:center;margin-top:6px}.et.d2{grid-template-columns:1.3fr 1fr auto}.x{border:1px solid #e03131;color:#e03131;background:transparent;border-radius:8px;padding:7px 10px;font-size:13px}details{margin:10px 0}summary{cursor:pointer;color:var(--mu);font-size:13px}
+input[type=text],input[type=password]{width:100%;padding:11px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-size:16px}
 .o{border:1px solid var(--bd);border-radius:12px;padding:10px;margin-bottom:8px}.o.best{border-color:var(--ok);box-shadow:0 0 0 1px var(--ok)}
 .oh{display:flex;justify-content:space-between;gap:6px;align-items:flex-start;margin-bottom:8px}.oh b{font-size:13px}
 .bd2{background:var(--ok);color:#fff;border-radius:99px;padding:2px 8px;font-size:11px;white-space:nowrap}
@@ -24,14 +25,19 @@ input[type=text]{width:100%;padding:11px;border-radius:8px;border:1px solid var(
 <h1>Bunga Kredit Mitsubishi</h1>
 <p class="s">Estimasi bunga dari OTR, TDP & angsuran di 6 brosur leasing (Mandiri Tunas, CIMB Niaga, Dipo Star).</p>
 <button class="ca" id="adb" style="float:none;margin:0 0 10px" onclick="$('adm').hidden=!$('adm').hidden">⚙️ Admin</button>
-<div class="c" id="adm" hidden><h2>⚙️ Admin data</h2><div class="n" id="ast" style="margin:0 0 8px">Siap. Parse PDF/foto dengan Claude memakai prompt di bawah, lalu tempel hasil JSON-nya.</div>
+<div class="c" id="adm" hidden>
+<div id="lg"><h2>🔒 Admin</h2><label>Password</label><input type="password" id="pw" autocomplete="current-password" onkeydown="if(event.key=='Enter')unlock()"><div class="r2"><button class="cp" style="margin:0" onclick="unlock()">Masuk</button></div><div class="n" id="lgm"></div></div>
+<div id="ac" hidden><h2>⚙️ Admin data <button class="ca" onclick="lockAdm()">🔒 Kunci</button></h2><div class="n" id="ast" style="margin:0 0 8px">Siap. Perubahan tersimpan di browser ini.</div>
+<h2>✏️ Edit program angsuran</h2><select id="ep" onchange="edOpen(this.value)"></select><div id="ee"></div>
+<h2 style="margin-top:16px">🏷️ Edit diskon dealer</h2><div id="edl"></div>
+<label>Program terpasang</label><div id="apl"></div>
+<details><summary>Impor JSON (lanjutan)</summary>
 <label>1) Hasil parse PROGRAM ANGSURAN (JSON)</label><textarea id="ap" placeholder="[{...}]"></textarea>
 <div class="r2"><button class="cp" style="margin:0" onclick="applyProg()">Terapkan program</button><button class="ca" style="float:none" onclick="cpT(promptProg())">Salin prompt parse</button></div>
 <label>2) Hasil parse DISKON DEALER & SUBSIDI AREA (JSON)</label><textarea id="ad" placeholder="{...}"></textarea>
 <div class="r2"><button class="cp" style="margin:0" onclick="applyDisc()">Terapkan diskon</button><button class="ca" style="float:none" onclick="cpT(promptDisc())">Salin prompt parse</button></div>
-<div class="n">Program dengan id sama diganti seluruhnya. Daftar dealer yang ditempel menggantikan seluruh daftar diskon dealer lama.</div>
-<label>Program terpasang</label><div id="apl"></div>
-<div class="r2"><button class="ca" style="float:none" onclick="cpT(JSON.stringify(CFG))">Salin pengaturan</button><button class="ca" style="float:none" id="rsb" onclick="resetCfg()">Reset ke bawaan</button></div></div>
+<div class="n">Program dengan id sama diganti seluruhnya. Daftar dealer yang ditempel menggantikan seluruh daftar diskon dealer lama. Subsidi area hanya bisa diubah lewat JSON ini.</div></details>
+<div class="r2"><button class="ca" style="float:none" onclick="cpT(JSON.stringify(CFG))">Salin pengaturan</button><button class="ca" style="float:none" id="rsb" onclick="resetCfg()">Reset ke bawaan</button></div></div></div>
 <div class="c">
 <label>Unit</label><select id="un"></select><label>Sub tipe</label><select id="m"></select>
 <label>Tenor (bulan)</label><div class="chips" id="t"></div>
@@ -235,8 +241,8 @@ function applyCfg(){R.length=0;R.push(...BR);Object.keys(PG).forEach(k=>delete P
 Object.keys(CFG.programs).forEach(id=>{const p=CFG.programs[id];for(let i=R.length-1;i>=0;i--)if(R[i].p==id)R.splice(i,1);PG[id]=p.nama;PGE[id]=p.berlaku||'';p.rows.forEach(r=>R.push(r))});
 Object.keys(DC).forEach(k=>delete DC[k]);Object.assign(DC,CFG.dealer||BDC);
 Object.keys(BAR).forEach(a=>AR[a]=BAR[a]);Object.keys(CFG.subsidi||{}).forEach(a=>{if(!AR[a])$('ar').add(new Option(a,a));AR[a]=CFG.subsidi[a]});renderAdm()}
-function renderAdm(){$('apl').innerHTML=Object.keys(PG).map(id=>`<div class="n" style="margin:3px 0"><b>${id}</b> · ${PG[id]} · ${PGE[id]?'s/d '+PGE[id]:'tanpa tanggal'} · ${R.filter(x=>x.p==id).length} baris${CFG.programs[id]?' · <b>diperbarui</b> <a href="#" data-id="'+id+'" onclick="delProg(this.dataset.id);return false">hapus</a>':''}</div>`).join('')}
-function delProg(id){delete CFG.programs[id];saveCfg()}
+function renderAdm(){$('apl').innerHTML=Object.keys(PG).map(id=>`<div class="n" style="margin:3px 0"><b>${id}</b> · ${PG[id]} · ${PGE[id]?'s/d '+PGE[id]:'tanpa tanggal'} · ${R.filter(x=>x.p==id).length} baris${CFG.programs[id]?' · <b>diperbarui</b> <a href="#" data-id="'+esc(id)+'" onclick="delProg(this.dataset.id);return false">'+(BPG[id]!=null?'kembalikan ke bawaan':'hapus')+'</a>':''} · <a href="#" data-id="${esc(id)}" onclick="edOpen(this.dataset.id);return false">edit</a></div>`).join('')}
+function delProg(id){delete CFG.programs[id];if(ED&&ED.id==id)ED=null;saveCfg();renderEd()}
 async function saveCfg(bad){applyCfg();const s=JSON.stringify(CFG);try{localStorage.setItem('cfg',s)}catch(_){}
 let m='Tersimpan';if(dbd){try{await dbd.doc('cfg/main').set({json:s});m+=' & dibagikan ke tim'}catch(e){m+=' (hanya di HP ini; gagal simpan bersama: '+(e.code||e.message)+')'}}else m+=' (hanya di HP ini)';
 $('ast').textContent=m+(bad&&bad.length?' · dilewati: '+bad.join(', '):'');up()}
@@ -253,13 +259,65 @@ if(j.dealer){const d={};Object.keys(j.dealer).forEach(n=>{const k=NM[n.toLowerCa
 if(j.subsidi){const s={};Object.keys(j.subsidi).forEach(a=>{const v=j.subsidi[a];s[clean(a)]=[(+v.xpander||0)/1e6,(+v.pajero||0)/1e6]});CFG.subsidi=s}
 saveCfg(bad)}catch(e){$('ast').textContent='JSON tidak valid: '+e.message}}
 function resetCfg(){if(!rs){rs=1;$('rsb').textContent='Yakin? tap lagi';setTimeout(()=>{rs=0;$('rsb').textContent='Reset ke bawaan'},3000);return}rs=0;$('rsb').textContent='Reset ke bawaan';CFG={programs:{},dealer:null,subsidi:null};saveCfg()}
+// ===== Password admin (cek di browser, hanya pencegah iseng; bukan pengamanan sungguhan) =====
+function sha256(str){const by=new TextEncoder().encode(str),l=by.length,n=((l+9+63)>>6)<<4,w=new Uint32Array(n),K=[],H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19],rr=(x,s)=>x>>>s|x<<(32-s);
+for(let i=0;i<l;i++)w[i>>2]|=by[i]<<(24-(i&3)*8);w[l>>2]|=0x80<<(24-(l&3)*8);w[n-1]=l*8;
+for(let c=2,i=0;i<64;c++){let p=1;for(let d=2;d*d<=c;d++)if(c%d==0){p=0;break}if(p)K[i++]=Math.floor(Math.cbrt(c)%1*4294967296)|0}
+for(let o=0;o<n;o+=16){const W=new Uint32Array(64);W.set(w.subarray(o,o+16));
+for(let i=16;i<64;i++){const x=W[i-15],y=W[i-2];W[i]=(W[i-16]+(rr(x,7)^rr(x,18)^x>>>3)+W[i-7]+(rr(y,17)^rr(y,19)^y>>>10))|0}
+let [a,b,c,d,e,g,h,j]=H;
+for(let i=0;i<64;i++){const t1=(j+(rr(e,6)^rr(e,11)^rr(e,25))+((e&g)^(~e&h))+K[i]+W[i])|0,t2=((rr(a,2)^rr(a,13)^rr(a,22))+((a&b)^(a&c)^(b&c)))|0;j=h;h=g;g=e;e=(d+t1)|0;d=c;c=b;b=a;a=(t1+t2)|0}
+[a,b,c,d,e,g,h,j].forEach((v,i)=>H[i]=(H[i]+v)|0)}
+return H.map(x=>(x>>>0).toString(16).padStart(8,'0')).join('')}
+const PWH='001a338c5449829d633b07208f6d5b42edc654551a541dccfc763894709d64e8',PWS='mgo-simulasi:';
+function setAdm(on){$('lg').hidden=on;$('ac').hidden=!on;try{on?sessionStorage.setItem('adm','1'):sessionStorage.removeItem('adm')}catch(_){}}
+function unlock(){if(sha256(PWS+$('pw').value)==PWH){$('pw').value='';$('lgm').textContent='';setAdm(true);renderEd()}else $('lgm').textContent='Password salah.'}
+function lockAdm(){setAdm(false);$('adm').hidden=true}
+{let ok=false;try{ok=sessionStorage.getItem('adm')=='1'}catch(_){}setAdm(ok)}
+// ===== Editor program & diskon dealer =====
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let ED=null,dl=0;
+const mdOpts=()=>Object.keys(MD).map(k=>`<option value="${k}">${esc(MD[k])}</option>`).join('');
+const nv=v=>v>0?f(v):'';
+function edOpen(id){if(!id)ED=null;else if(id=='_new')ED={id:null,nama:'',berlaku:'',rows:[]};else ED={id,nama:PG[id]||'',berlaku:PGE[id]||'',rows:R.filter(x=>x.p==id).map(x=>({m:x.m,o:x.o,s:x.s,d:x.d.map(r=>r.slice())}))};renderEd();if(ED&&$('ee').scrollIntoView)$('ee').scrollIntoView({behavior:'smooth',block:'start'})}
+function rowHtml(r,i){return `<div class="er"><div class="oh"><b>${esc(MD[r.m])}</b><button class="x" onclick="edDelRow(${i})">Hapus model</button></div>
+<label>OTR (Rp)</label><input type="text" inputmode="numeric" value="${nv(r.o)}" oninput="ED.rows[${i}].o=num(this.value)" onchange="this.value=nv(ED.rows[${i}].o)">
+<label>Skema</label><select onchange="ED.rows[${i}].s=this.value"><option value="B"${r.s=='B'?' selected':''}>ADDB (angsuran pertama di luar TDP)</option><option value="M"${r.s=='M'?' selected':''}>ADDM (angsuran pertama termasuk TDP)</option></select>
+<div class="et n"><span>Tenor (bln)</span><span>Angsuran (Rp)</span><span>TDP (Rp)</span><span></span></div>
+${r.d.map((d,j)=>`<div class="et"><input type="text" inputmode="numeric" value="${d[0]||''}" oninput="ED.rows[${i}].d[${j}][0]=num(this.value)"><input type="text" inputmode="numeric" value="${nv(d[1]*1e3)}" oninput="ED.rows[${i}].d[${j}][1]=num(this.value)/1e3" onchange="this.value=nv(ED.rows[${i}].d[${j}][1]*1e3)"><input type="text" inputmode="numeric" value="${nv(d[2]*1e3)}" oninput="ED.rows[${i}].d[${j}][2]=num(this.value)/1e3" onchange="this.value=nv(ED.rows[${i}].d[${j}][2]*1e3)"><button class="x" onclick="edDelT(${i},${j})">✕</button></div>`).join('')}
+<button class="ca" style="float:none;margin-top:8px" onclick="edAddT(${i})">＋ Tenor</button></div>`}
+function renderEd(){$('ep').innerHTML='<option value="">— pilih program untuk diedit —</option>'+Object.keys(PG).map(id=>`<option value="${esc(id)}"${ED&&ED.id==id?' selected':''}>${esc(PG[id])}${R.some(x=>x.p==id)?'':' (kosong)'}</option>`).join('')+`<option value="_new"${ED&&!ED.id?' selected':''}>＋ Program baru</option>`;
+const E=$('ee');if(!ED){E.innerHTML=''}else E.innerHTML=`<label>Nama program</label><input type="text" value="${esc(ED.nama)}" oninput="ED.nama=this.value"><label>Berlaku s/d (YYYY-MM-DD, boleh kosong)</label><input type="text" value="${esc(ED.berlaku)}" placeholder="2026-12-31" oninput="ED.berlaku=this.value">${ED.rows.map(rowHtml).join('')}
+<div class="r2"><select id="enm" style="flex:1">${mdOpts()}</select><button class="ca" style="float:none" onclick="edAddRow()">＋ Tambah model</button></div>
+<div class="r2"><button class="cp" style="margin:0" onclick="edSave()">Simpan program</button>${ED.id?'<button class="x" onclick="edDel(this)">Hapus program</button>':''}</div><div class="n">Perubahan baru dipakai setelah menekan Simpan program.</div>`;
+renderDc()}
+function edAddRow(){const m=$('enm').value;if(ED.rows.some(r=>r.m==m)){toast('Model sudah ada di program ini');return}const l=ED.rows[ED.rows.length-1];ED.rows.push({m,o:0,s:l?l.s:'B',d:[[12,0,0]]});renderEd()}
+function edDelRow(i){ED.rows.splice(i,1);renderEd()}
+function edAddT(i){const d=ED.rows[i].d,l=d[d.length-1];d.push([l?l[0]+12:12,0,l?l[2]:0]);renderEd()}
+function edDelT(i,j){ED.rows[i].d.splice(j,1);renderEd()}
+function edSave(){const nama=clean(ED.nama).trim(),bl=String(ED.berlaku).trim();
+if(!nama)return toast('Isi nama program');if(bl&&!/^\d{4}-\d{2}-\d{2}$/.test(bl))return toast('Tanggal harus YYYY-MM-DD');
+if(!ED.rows.length)return toast('Tambah minimal 1 model');
+for(const r of ED.rows){if(!(r.o>0))return toast(MD[r.m]+': isi OTR');if(!r.d.length)return toast(MD[r.m]+': tambah minimal 1 tenor');
+if(r.d.some(d=>!(d[0]>0&&d[1]>0&&d[2]>0)))return toast(MD[r.m]+': tenor, angsuran, TDP harus terisi');
+if(new Set(r.d.map(d=>d[0])).size!=r.d.length)return toast(MD[r.m]+': ada tenor ganda')}
+const id=ED.id||('u'+Date.now().toString(36));
+CFG.programs[id]={nama,berlaku:bl,rows:ED.rows.map(r=>({p:id,m:r.m,o:+r.o,s:r.s,d:r.d.map(d=>[+d[0],+d[1],+d[2]])}))};
+ED.id=id;ED.nama=nama;ED.berlaku=bl;saveCfg();renderEd()}
+function edDel(b){if(!dl){dl=1;b.textContent='Yakin? tap lagi';setTimeout(()=>{dl=0;b.textContent='Hapus program'},3000);return}dl=0;const id=ED.id;
+if(BPG[id]!=null)CFG.programs[id]={nama:PG[id],berlaku:PGE[id]||'',rows:[]};else delete CFG.programs[id];ED=null;saveCfg();renderEd()}
+function renderDc(){$('edl').innerHTML=Object.keys(DC).sort((a,b)=>(MD[a]||a).localeCompare(MD[b]||b)).map(k=>`<div class="et d2"><span>${esc(MD[k]||k)}</span><input type="text" inputmode="numeric" value="${f(DC[k]*1e6)}" onchange="dcSet(this.dataset.k,this)" data-k="${esc(k)}"><button class="x" onclick="dcDel('${esc(k)}')">✕</button></div>`).join('')+`<div class="et d2" style="margin-top:10px"><select id="dcm">${mdOpts()}</select><input type="text" id="dcv" inputmode="numeric" placeholder="Rp diskon"><button class="ca" style="float:none" onclick="dcAdd()">＋</button></div><div class="n">Ubah nominal lalu pindah kolom, otomatis tersimpan. Model yang diisi nominal baru akan menimpa nominal lama.</div>`}
+function dcSave(d){CFG.dealer=d;saveCfg()}
+function dcSet(k,el){const v=num(el.value);if(!(v>=0)){el.value=f(DC[k]*1e6);return}el.value=f(v);dcSave({...DC,[k]:v/1e6})}
+function dcDel(k){const d={...DC};delete d[k];dcSave(d);renderDc()}
+function dcAdd(){const v=num($('dcv').value);if(!(v>0))return toast('Isi nominal diskon');dcSave({...DC,[$('dcm').value]:v/1e6});renderDc()}
 const unitList=()=>Object.values(MD).map(v=>'- '+v).join('\n');
 const promptProg=()=>['Kamu parser tabel kredit mobil Mitsubishi. Dari PDF/foto terlampir, keluarkan HANYA JSON valid (tanpa markdown, tanpa teks lain) berbentuk:',JSON.stringify([{id:'mt',nama:'Mandiri Tunas DP Murah (Nov 2026)',berlaku:'2026-11-30',skema:'ADDB',rows:[{model:'Xpander Ultimate CVT',otr:351000000,tenor:[12,24,36],angsuran:[26072000,13530000,9359000],tdp:[73450000,73450000,73450000]}]}]),'Aturan:','- Semua angka rupiah penuh tanpa titik/koma. tenor, angsuran, tdp sejajar urutannya. Jika TDP/DP sama untuk semua tenor, cukup 1 angka.','- tdp = total bayar pertama (kolom TDP atau DP). skema = ADDM jika angsuran pertama termasuk TDP, ADDB jika tidak; jika tidak tertulis, tebak dari catatan brosur dan beri tanda ? di akhir nama.','- Satu objek per tabel/paket berbeda (mis. DP 15% dan DP 55% = 2 objek dengan id berbeda). id = huruf kecil/angka singkat.','- berlaku = tanggal terakhir program berlaku (YYYY-MM-DD), kosongkan jika tidak tertulis.','- Tenor ditulis persis seperti brosur (mis. 11, 23, 35 bila ADDM).','- model WAJIB persis salah satu nama pada daftar di bawah. Unit yang tidak ada di daftar JANGAN dikarang: lewati, lalu sebutkan di luar JSON setelahnya.','- Angka yang tidak terbaca jangan ditebak: isi null dan beri tahu saya.','Daftar nama unit:',unitList()].join('\n');
 const promptDisc=()=>['Dari foto/teks terlampir, keluarkan HANYA JSON valid (tanpa markdown, tanpa teks lain) berbentuk:',JSON.stringify({dealer:{'Xpander Ultimate CVT':29500000,'Pajero Sport Dakar 4x2 AT':56000000},subsidi:{'Jawa Timur':{xpander:4000000,pajero:5000000}}}),'Aturan:','- dealer: diskon dealer per unit, rupiah penuh. Satu baris bisa berlaku untuk beberapa unit (mis. "DST Ult, Ult Prem 35jt" = dua unit). Unit yang tidak disebut jangan dimasukkan. Nama unit WAJIB persis dari daftar di bawah.','- subsidi: per area persis seperti tabel; xpander = Xpander & Xpander Cross, pajero = Pajero Sport. Abaikan L300. Jika hanya salah satu bagian (dealer atau subsidi) yang ada di lampiran, hilangkan bagian lainnya.','- Singkatan umum: XP = Xpander, PS = Pajero Sport, DST = Destinator, GLX pada Xpander = GLS. Jika ragu, tulis catatan di luar JSON setelahnya.','Daftar nama unit:',unitList()].join('\n');
 (async()=>{let s=null,ed=true;try{s=localStorage.getItem('cfg')}catch(_){}
 try{if(window.claude){const c=await claude.use('db');if(c){dbd=c;s=null;const sn=await c.doc('cfg/main').get();if(sn.exists)s=sn.data().json;const u=await claude.use('user');ed=u?await u.canEdit():false}}}catch(e){}
-$('adb').hidden=!ed;if(s){try{CFG=JSON.parse(s);applyCfg();up()}catch(e){}}})();
-renderAdm();
+$('adb').hidden=!ed;if(s){try{CFG=JSON.parse(s);applyCfg();up();renderEd()}catch(e){}}})();
+renderAdm();renderEd();
 function sim(all){const o=all[0]?all[0].o:0,n=+$('ct').value,dp=num($('cd').value),a=num($('ca').value),E=$('cr');$('ctv').textContent=n;
 if(!dp){E.innerHTML='<div class="n">Isi DP untuk melihat hasil.</div>';return}
 const P=o-dp;if(P<=0){E.innerHTML='<div class="n">DP melebihi OTR.</div>';return}
