@@ -226,12 +226,33 @@ Q('sr','pg',621500,'B',T7,'43251,22488,15696,12373,10322,8636,7982','149452,1507
 Q('s0','xw',470000,'M',[11],'19584',274342);Q('s0','xv',445000,'M',[11],'18542',259890);Q('s0','xp',424000,'M',[11],'17667',247751);Q('s0','xf',399000,'M',[11],'16625',235893);Q('s0','xe',388000,'M',[11],'16167',229463);Q('s0','du',517500,'M',[11],'21563',302301);Q('s0','dt',487500,'M',[11],'20313',284459);Q('s0','de',427500,'M',[11],'17813',249775);Q('s0','dg',402500,'M',[11],'16771',235323);Q('s0','xu',351000,'M',[11],'14625',207833);Q('s0','xm',336000,'M',[11],'14000',199065);Q('s0','xc',305500,'M',[11],'12730',181237);Q('s0','xt',296000,'M',[11],'12334',175683);Q('s0','xs',286500,'M',[11],'11938',170130);Q('s0','xg',277500,'M',[11],'11563',164869);Q('s0','xr',379000,'M',[11],'15792',224202);Q('s0','xx',351000,'M',[11],'14625',207833);
 // Cuti cicilan: angsuran 0 selama 12 bln, pelunasan (kolom ke-4) di akhir tenor
 R.push({p:'sc',m:'xw',o:470000e3,s:'B',d:[[12,0,263454,235000]]});R.push({p:'sc',m:'xv',o:445000e3,s:'B',d:[[12,0,249584,222500]]});R.push({p:'sc',m:'xp',o:424000e3,s:'B',d:[[12,0,237936,212000]]});R.push({p:'sc',m:'xf',o:399000e3,s:'B',d:[[12,0,226660,199500]]});R.push({p:'sc',m:'xe',o:388000e3,s:'B',d:[[12,0,220476,194000]]});R.push({p:'sc',m:'du',o:517500e3,s:'B',d:[[12,0,290320,258750]]});R.push({p:'sc',m:'dt',o:487500e3,s:'B',d:[[12,0,273176,243750]]});R.push({p:'sc',m:'de',o:427500e3,s:'B',d:[[12,0,239876,213750]]});R.push({p:'sc',m:'dg',o:402500e3,s:'B',d:[[12,0,226006,201250]]});R.push({p:'sc',m:'xu',o:351000e3,s:'B',d:[[12,0,199712,175500]]});R.push({p:'sc',m:'xm',o:336000e3,s:'B',d:[[12,0,191293,168000]]});R.push({p:'sc',m:'xc',o:305500e3,s:'B',d:[[12,0,174169,152750]]});R.push({p:'sc',m:'xt',o:296000e3,s:'B',d:[[12,0,168829,148000]]});R.push({p:'sc',m:'xs',o:286500e3,s:'B',d:[[12,0,163502,143250]]});R.push({p:'sc',m:'xg',o:277500e3,s:'B',d:[[12,0,158448,138750]]});R.push({p:'sc',m:'xr',o:379000e3,s:'B',d:[[12,0,215422,189500]]});R.push({p:'sc',m:'xx',o:351000e3,s:'B',d:[[12,0,199712,175500]]});
+// Dipo Star Oktober 2026 Surabaya: L300 & Triton
+Object.assign(MD,{lf:'L300 PU Flat Bed 4x2 MT',lk:'L300 Cabin Chassis 4x2 MT'});
+Object.assign(PG,{oc15:'Dipo Paket C DP15% (Okt)',oc20:'Dipo Paket C DP20% (Okt)',oc25:'Dipo Paket C DP25% (Okt)',ob20:'Dipo Paket B DP20% (Okt)',os55:'Dipo SmartCash 0% DP55% (Okt)',os60:'Dipo SmartCash 0% DP60% (Okt)',os65:'Dipo SmartCash 0% DP65% (Okt)'});
+const C5=T7.slice(0,5);
+// Paket C: ADDB, TDP sama semua tenor
+Q('oc15','lf',260500,'B',C5,'20026,10951,8039,6622,5818',45036);Q('oc15','lk',255500,'B',C5,'19641,10741,7885,6494,5706',44245);
+Q('oc20','lf',260500,'B',C5,'18848,10312,7574,6242,5487',58061);Q('oc20','lk',255500,'B',C5,'18486,10114,7429,6122,5381',57020);
+Q('oc25','lf',260500,'B',C5,'17670,9674,7109,5862,5155',71086);Q('oc25','lk',255500,'B',C5,'17331,9488,6973,5749,5056',69795);
+// Paket B: ADDM 11/23/35/47/59
+Q('ob20','t1',574500,'M',T5,'40405,21844,16224,13299,11643','165704,147143,141524,138599,136942');
+Q('ob20','t2',540500,'M',T5,'38014,20551,15264,12512,10954','156125,138663,133376,130624,129066');
+Q('ob20','t3',496000,'M',T5,'34884,18859,14008,11482,10113','143588,127564,122712,120186,118817');
+Q('ob20','t4',472500,'M',T5,'33231,17966,13344,10938,9634','136968,121702,117080,114675,113370');
+Q('ob20','t5',422500,'M',T5,'29715,16003,11845,9678,8448','121487,107776,103617,101450,100221');
+Q('ob20','t6',344000,'M',T5,'24194,13030,9644,7880,6879','99630,88466,85081,83317,82315');
+Q('ob20','lf',260500,'M',T5,'18584,10045,7303,5967,5209','76645,68105,65363,64028,63269');
+Q('ob20','lk',255500,'M',T5,'18228,9853,7163,5853,5109','75247,66872,64183,62873,62129');
+// SmartCash 1 tahun 0%: ADDM (12x, angsuran pertama masuk TDP)
+Q('os55','lf',260500,'M',[11],'9769',155544);Q('os55','lk',255500,'M',[11],'9582',152607);
+Q('os60','lf',260500,'M',[11],'8684',167484);Q('os60','lk',255500,'M',[11],'8517',164317);
+Q('os65','lf',260500,'M',[11],'7598',179423);Q('os65','lk',255500,'M',[11],'7453',176028);
 const $=i=>document.getElementById(i),f=n=>Math.round(n).toLocaleString('id-ID'),jt=n=>(n/1e6).toFixed(1).replace('.',',')+' jt',pc=n=>n.toFixed(1).replace('.',',')+'%';
 function irr(P,a,n,due){if(P>=a*n)return 0;let lo=0,hi=.1;for(let i=0;i<60;i++){const r=(lo+hi)/2,pv=a*(1-Math.pow(1+r,-n))/r*(due?1+r:1);pv>P?lo=r:hi=r}return(lo+hi)/2}
 function calc(k){const o=[];R.forEach(x=>x.d.forEach(([t,a,d,b])=>{a*=1e3;d*=1e3;b=(b||0)*1e3;const M=x.s=='M',n=M&&t%2?t+1:t,dp=d-(M?a:0)-k*x.o,P=x.o-dp;o.push({...x,t:n,a,d,dp:dp/x.o*100,b,fl:Math.max(0,(a*n+b-P)/P/(n/12)*100),ef:b&&!a?(Math.pow(b/P,1/n)-1)*1200:irr(P,a,n,M)*1200,tot:d+a*(M?n-1:n)+b-dsc(x)[0]-dsc(x)[1]+exr(x),ex:exr(x),ds:dsc(x)[0],sb:dsc(x)[1]})}));return o}
-const GR={'Xpander':['xu','xm','xc','xt','xs','xg'],'Xpander Cross':['xr','xq','xx'],'Xforce':['xf','xe','xp','xh','xv','xw','xd'],'Destinator':['dn','du','dt','de','dg'],'Pajero Sport':['p1','p2','pj','pa','pm','pg'],'Triton':['t1','t2','t3','t4','t5','t6']};
+const GR={'Xpander':['xu','xm','xc','xt','xs','xg'],'Xpander Cross':['xr','xq','xx'],'Xforce':['xf','xe','xp','xh','xv','xw','xd'],'Destinator':['dn','du','dt','de','dg'],'Pajero Sport':['p1','p2','pj','pa','pm','pg'],'Triton':['t1','t2','t3','t4','t5','t6'],'L300':['lf','lk']};
 Object.keys(GR).forEach(k=>$('un').add(new Option(k,k)));
-function fillSub(){$('m').innerHTML='';GR[$('un').value].forEach(k=>$('m').add(new Option(MD[k].replace(/^(Xpander Cross|Xpander|Xforce|Destinator|Pajero Sport|Pajero|Triton)\s*/,'')||MD[k],k)))}
+function fillSub(){$('m').innerHTML='';GR[$('un').value].forEach(k=>$('m').add(new Option(MD[k].replace(/^(Xpander Cross|Xpander|Xforce|Destinator|Pajero Sport|Pajero|Triton|L300)\s*/,'')||MD[k],k)))}
 fillSub();$('un').onchange=()=>{fillSub();up()};
 let tn='all';
 function chips(){const ts=['all',12,24,36,48,60,72,84];$('t').innerHTML=ts.map(t=>`<span class="chip ${t==tn?'on':''}" onclick="tn='${t}';up()">${t=='all'?'Semua':t}</span>`).join('')}
@@ -262,7 +283,7 @@ function cpT(t){try{navigator.clipboard.writeText(t).then(()=>toast('Tersalin �
 function cp(i){const t=i<0?CUR.map(txt).join('\n\n'):txt(CUR[i]);try{navigator.clipboard.writeText(t).then(()=>toast('Tersalin ✓'),()=>fb(t))}catch(_){fb(t)}}
 const num=s=>+String(s).replace(/\D/g,'');
 const NM={};Object.keys(MD).forEach(k=>NM[MD[k].toLowerCase()]=k);
-const BR=R.slice(),BPG={...PG},BDC={...DC},BAR=JSON.parse(JSON.stringify(AR)),PGE={mt:'2026-11-30',ci:'2026-11-29',dc:'2026-09-30',db:'2026-09-30',d0:'2026-09-30',dx:'2026-10-31',dy:'2026-10-31'},BPGE={...PGE};
+const BR=R.slice(),BPG={...PG},BDC={...DC},BAR=JSON.parse(JSON.stringify(AR)),PGE={mt:'2026-11-30',ci:'2026-11-29',dc:'2026-09-30',db:'2026-09-30',d0:'2026-09-30',dx:'2026-10-31',dy:'2026-10-31',oc15:'2026-10-31',oc20:'2026-10-31',oc25:'2026-10-31',ob20:'2026-10-31',os55:'2026-10-31',os60:'2026-10-31',os65:'2026-10-31'},BPGE={...PGE};
 let CFG={programs:{},dealer:null,subsidi:null},dbd=null,rs=0;
 const clean=s=>String(s).replace(/[<>&"'`]/g,'');
 function expi(p){return PGE[p]?(new Date()>new Date(PGE[p]+'T23:59:59')?' <span style="color:#e03131;font-size:11px">⚠️ kedaluwarsa '+PGE[p]+'</span>':' <small>s/d '+PGE[p]+'</small>'):''}
