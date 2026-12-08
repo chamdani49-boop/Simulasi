@@ -266,7 +266,9 @@ fillSub();$('un').onchange=()=>{fillSub();up()};
 let tn='all';
 function chips(){const ts=['all',12,24,36,48,60,72,84];$('t').innerHTML=ts.map(t=>`<span class="chip ${t==tn?'on':''}" onclick="tn='${t}';up()">${t=='all'?'Semua':t}</span>`).join('')}
 function avg(a,g){return a.length?a.reduce((s,x)=>s+x[g],0)/a.length:null}
-function otrBox(all){const E=$('otr');if(!all.length){E.innerHTML='<span>OTR</span><b>-</b><span>Belum ada brosur leasing untuk unit ini</span>';return}
+function otrBox(all){const E=$('otr');if(!all.length){const mm=$('m').value,pl=PLV[mm]?PLV[mm]*1e3:0,dc=$('dd1').checked?(num($('dov').value)||(DC[mm]||0)*1e6):0;
+if(!pl){E.innerHTML='<span>OTR</span><b>-</b><span>Belum ada brosur leasing dan harga pricelist untuk unit ini</span>';return}
+E.innerHTML='<span>Harga OFF (PL Agustus 2026)'+(dc?' − diskon dealer':'')+'</span><b>Rp '+f(pl-dc)+'</b><span>Harga OFF Rp '+f(pl)+(dc?'<br>Diskon dealer − Rp '+f(dc)+' (Program CV Okt–Des 2026)<br>Perkiraan: harga OFF dikurangi diskon. Belum termasuk BBN/plat, jadi belum OTR resmi.':'<br>Centang Diskon dealer untuk melihat harga setelah diskon. Belum termasuk BBN/plat, jadi belum OTR resmi.')+'</span>';return}
 const x0=all[0],mo=v=>v=='otr'?'potong OTR':'potong TDP',vs=[...new Set(all.map(x=>x.o+x.ex))].sort((a,b)=>a-b),[d,sb]=dsc(x0),L=[];
 L.push(x0.ex?'Brosur Rp '+f(x0.o0)+' + warna/varian Rp '+f(x0.ex):'Harga brosur Rp '+f(x0.o0));
 if(d)L.push('Diskon dealer − Rp '+f(d)+' ('+mo($('dmo').value)+')');if(sb)L.push('Subsidi leasing − Rp '+f(sb)+' ('+mo($('smo').value)+')');
