@@ -15,7 +15,7 @@ select,input[type=range]{width:100%}select{padding:8px;border-radius:8px;border:
 .w{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:12px;white-space:nowrap}th,td{padding:6px 8px;text-align:right;border-bottom:1px solid var(--bd)}th:first-child,td:first-child{text-align:left}th{color:var(--mu);font-weight:600}
 .r{position:relative;display:inline-block;min-width:70px;padding:1px 6px;font-weight:600}.r i{position:absolute;left:0;top:0;bottom:0;background:var(--bar);z-index:0;border-radius:4px}.r em{position:relative;font-style:normal;z-index:1}
 h2{font-size:15px;margin:0 0 8px}body{font-size:15px}.chip{padding:8px 13px}select{font-size:16px!important}
-.er{border:1px solid var(--bd);border-radius:10px;padding:8px;margin:8px 0}.et{display:grid;grid-template-columns:.7fr 1.2fr 1.2fr auto;gap:6px;align-items:center;margin-top:6px}.et.d2{grid-template-columns:1.3fr 1fr auto}.x{border:1px solid #e03131;color:#e03131;background:transparent;border-radius:8px;padding:7px 10px;font-size:13px}details{margin:10px 0}summary{cursor:pointer;color:var(--mu);font-size:13px}
+.er{border:1px solid var(--bd);border-radius:10px;padding:8px;margin:8px 0}.et{display:grid;grid-template-columns:.7fr 1.2fr 1.2fr auto;gap:6px;align-items:center;margin-top:6px}.et.d2{grid-template-columns:1.3fr 1fr auto}.x{border:1px solid #e03131;color:#e03131;background:transparent;border-radius:8px;padding:7px 10px;font-size:13px}.lsb{display:flex;justify-content:space-between;align-items:center;width:100%;margin:10px 0 4px;padding:10px 12px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--tx);font-size:15px;text-align:left}.lsb b{color:var(--ac)}details{margin:10px 0}summary{cursor:pointer;color:var(--mu);font-size:13px}
 input[type=text],input[type=password]{width:100%;padding:11px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-size:16px}
 .o{border:1px solid var(--bd);border-radius:12px;padding:10px;margin-bottom:8px}.o.best{border-color:var(--ok);box-shadow:0 0 0 1px var(--ok)}
 .oh{display:flex;justify-content:space-between;gap:6px;align-items:flex-start;margin-bottom:8px}.oh b{font-size:13px}
@@ -44,7 +44,7 @@ input[type=text],input[type=password]{width:100%;padding:11px;border-radius:8px;
 <div class="c">
 <label>Unit</label><select id="un"></select><label>Sub tipe</label><select id="m"></select><div class="k" id="otr" style="margin-top:8px"></div>
 <label>Tenor (bulan)</label><div class="chips" id="t"></div>
-<label>Leasing <small>· boleh pilih lebih dari satu</small></label><div class="chips" id="ls"></div>
+<button type="button" class="lsb" id="lsb" onclick="lsTog()" aria-expanded="false"><span>Leasing: <b id="lsv">Semua</b></span><span id="lsa">▾</span></button><div id="lsw" hidden><div class="n" style="margin:4px 0 6px">Boleh pilih lebih dari satu.</div><div class="chips" id="ls"></div></div>
 <label>🔎 Cari dari pricelist · DP / TDP maksimal (Rp)</label><input type="text" id="qd" inputmode="numeric" enterkeyhint="search" placeholder="mis. 50.000.000"><label>Angsuran maksimal per bulan (Rp)</label><input type="text" id="qa" inputmode="numeric" enterkeyhint="search" placeholder="mis. 6.000.000">
 <label>Cari yang termurah (opsional)</label><label class="sw"><input type="checkbox" id="lq"><span>DP / TDP terendah</span></label><label class="sw"><input type="checkbox" id="la"><span>Angsuran terendah</span></label><div class="n">Centang satu untuk mengurutkan dari yang termurah. Centang keduanya untuk menampilkan opsi yang DP dan angsurannya paling seimbang (tidak ada opsi lain yang DP dan angsurannya lebih murah sekaligus). Hasil <b>✅ Resmi</b> dari brosur tampil dulu, <b>🔶 Estimasi</b> setelahnya.</div>
 <label class="sw" style="margin-top:8px"><input type="checkbox" id="uo"><span>Urutkan & asumsi biaya <small>· opsional (bawaan: bunga flat terendah, asumsi 2,5%)</small></span></label><div id="uob" hidden><label>Urutkan</label><select id="o"><option value="f">Bunga flat terendah</option><option value="d">DP terkecil</option><option value="a">Angsuran terkecil</option><option value="n">Tenor terpendek</option><option value="t">Total bayar terendah</option></select>
@@ -274,7 +274,8 @@ function chips(){const ts=['all',12,24,36,48,60,72,84];$('t').innerHTML=ts.map(t
 var LSEL=[];const LFO=['Mandiri Tunas','MUF','CIMB Niaga','Dipo Star','Shinhan'];
 const lsAvail=()=>{const z=new Set(R.map(r=>FAM(r.p)));return [...LFO.filter(l=>z.has(l)),...[...z].filter(l=>!LFO.includes(l))]};
 const lsOk=x=>!LSEL.length||LSEL.includes(FAM(x.p));
-function lsChips(){const L=lsAvail();LSEL=LSEL.filter(l=>L.includes(l));$('ls').innerHTML=`<span class="chip ${LSEL.length?'':'on'}" onclick="lsAll()">Semua</span>`+L.map((l,i)=>`<span class="chip ${LSEL.includes(l)?'on':''}" onclick="lsT(${i})">${esc(l)}</span>`).join('')}
+function lsTog(){const w=$('lsw'),o=w.hidden;w.hidden=!o;$('lsa').textContent=o?'▴':'▾';$('lsb').setAttribute('aria-expanded',o)}
+function lsChips(){const L=lsAvail();LSEL=LSEL.filter(l=>L.includes(l));$('lsv').textContent=LSEL.length?LSEL.join(', '):'Semua';$('ls').innerHTML=`<span class="chip ${LSEL.length?'':'on'}" onclick="lsAll()">Semua</span>`+L.map((l,i)=>`<span class="chip ${LSEL.includes(l)?'on':''}" onclick="lsT(${i})">${esc(l)}</span>`).join('')}
 function lsT(i){const l=lsAvail()[i];LSEL=LSEL.includes(l)?LSEL.filter(v=>v!=l):[...LSEL,l];up()}
 function lsAll(){LSEL=[];up()}
 function avg(a,g){return a.length?a.reduce((s,x)=>s+x[g],0)/a.length:null}
