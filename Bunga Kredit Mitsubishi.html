@@ -44,6 +44,7 @@ input[type=text],input[type=password]{width:100%;padding:11px;border-radius:8px;
 <div class="c">
 <label>Unit</label><select id="un"></select><label>Sub tipe</label><select id="m"></select><div class="k" id="otr" style="margin-top:8px"></div>
 <label>Tenor (bulan)</label><div class="chips" id="t"></div>
+<label>Leasing <small>· boleh pilih lebih dari satu</small></label><div class="chips" id="ls"></div>
 <label>🔎 Cari dari pricelist · DP / TDP maksimal (Rp)</label><input type="text" id="qd" inputmode="numeric" enterkeyhint="search" placeholder="mis. 50.000.000"><label>Angsuran maksimal per bulan (Rp)</label><input type="text" id="qa" inputmode="numeric" enterkeyhint="search" placeholder="mis. 6.000.000">
 <label>Cari yang termurah (opsional)</label><label class="sw"><input type="checkbox" id="lq"><span>DP / TDP terendah</span></label><label class="sw"><input type="checkbox" id="la"><span>Angsuran terendah</span></label><div class="n">Centang satu untuk mengurutkan dari yang termurah. Centang keduanya untuk menampilkan opsi yang DP dan angsurannya paling seimbang (tidak ada opsi lain yang DP dan angsurannya lebih murah sekaligus). Hasil <b>✅ Resmi</b> dari brosur tampil dulu, <b>🔶 Estimasi</b> setelahnya.</div>
 <label class="sw" style="margin-top:8px"><input type="checkbox" id="uo"><span>Urutkan & asumsi biaya <small>· opsional (bawaan: bunga flat terendah, asumsi 2,5%)</small></span></label><div id="uob" hidden><label>Urutkan</label><select id="o"><option value="f">Bunga flat terendah</option><option value="d">DP terkecil</option><option value="a">Angsuran terkecil</option><option value="n">Tenor terpendek</option><option value="t">Total bayar terendah</option></select>
@@ -270,6 +271,12 @@ function fillSub(){$('m').innerHTML='';GR[$('un').value].forEach(k=>$('m').add(n
 fillSub();$('un').onchange=()=>{fillSub();up()};
 let tn='all';
 function chips(){const ts=['all',12,24,36,48,60,72,84];$('t').innerHTML=ts.map(t=>`<span class="chip ${t==tn?'on':''}" onclick="tn='${t}';up()">${t=='all'?'Semua':t}</span>`).join('')}
+var LSEL=[];const LFO=['Mandiri Tunas','MUF','CIMB Niaga','Dipo Star','Shinhan'];
+const lsAvail=()=>{const z=new Set(R.map(r=>FAM(r.p)));return [...LFO.filter(l=>z.has(l)),...[...z].filter(l=>!LFO.includes(l))]};
+const lsOk=x=>!LSEL.length||LSEL.includes(FAM(x.p));
+function lsChips(){const L=lsAvail();LSEL=LSEL.filter(l=>L.includes(l));$('ls').innerHTML=`<span class="chip ${LSEL.length?'':'on'}" onclick="lsAll()">Semua</span>`+L.map((l,i)=>`<span class="chip ${LSEL.includes(l)?'on':''}" onclick="lsT(${i})">${esc(l)}</span>`).join('')}
+function lsT(i){const l=lsAvail()[i];LSEL=LSEL.includes(l)?LSEL.filter(v=>v!=l):[...LSEL,l];up()}
+function lsAll(){LSEL=[];up()}
 function avg(a,g){return a.length?a.reduce((s,x)=>s+x[g],0)/a.length:null}
 function otrBox(all){const E=$('otr');if(!all.length){const mm=$('m').value,pf=PLF[mm]?PLF[mm]*1e3:0,pl=PLV[mm]?PLV[mm]*1e3:0,dc=$('dd1').checked?(num($('dov').value)||(DC[mm]||0)*1e6):0;
 if(pf){E.innerHTML='<span>OTR pricelist dealer Des 2026'+(dc?' − diskon dealer':'')+'</span><b>Rp '+f(pf-dc)+'</b><span>Pricelist Rp '+f(pf)+(dc?'<br>Diskon dealer − Rp '+f(dc):'')+'<br>Belum ada brosur leasing untuk unit ini, jadi hasil Cari berupa estimasi.</span>';return}
@@ -280,8 +287,8 @@ const PN=PLF[x0.m]?'Pricelist dealer Des 2026':'Harga brosur';L.push(x0.ex?PN+' 
 if(d)L.push('Diskon dealer − Rp '+f(d)+' ('+mo($('dmo').value)+')');if(sb)L.push('Subsidi leasing − Rp '+f(sb)+' ('+mo($('smo').value)+')');
 if(vs.length>1)L.push('OTR beda antar program: '+vs.map(v=>'Rp '+f(v)).join(' / '));
 E.innerHTML='<span>OTR riil</span><b>Rp '+f(vs[0])+'</b><span>'+L.join('<br>')+'</span>'}
-var LM;function up(){if(LM!==$('m').value){$('dov').value=$('sov').value='';LM=$('m').value}chips();const k=+$('k').value/100;$('kv').textContent=pc(k*100);
-let a=calc(k).filter(x=>x.m==$('m').value);const all=a;
+var LM;function up(){if(LM!==$('m').value){$('dov').value=$('sov').value='';LM=$('m').value}chips();lsChips();const k=+$('k').value/100;$('kv').textContent=pc(k*100);
+let a=calc(k).filter(x=>x.m==$('m').value&&lsOk(x));const all=a;
 if(tn!='all')a=a.filter(x=>x.t==tn||(tn==60&&x.t==60)||(tn==12&&x.t==12));
 const o=$('o').value,key={f:'fl',d:'dp',a:'a',n:'t',t:'tot'}[o];a.sort((x,y)=>x[key]-y[key]);
 const mx=Math.max(...a.map(x=>x.fl),1);const bestT={};all.forEach(x=>{bestT[x.t]=Math.min(bestT[x.t]??1e18,x.tot)});sim(all);cari(all);otrBox(all);const mm=$('m').value;$('dov').hidden=$('dovn').hidden=$('dmo').hidden=!$('dd1').checked;$('smo').hidden=$('sov').hidden=$('sovn').hidden=!$('dd2').checked;$('sov').placeholder=sub(mm)?'Rp '+f(sub(mm)*1e6)+' (sesuai daftar area)':SLD()[mm]?'Rp '+f(SLD()[mm]*1e6)+' (Dipo)':'Isi nominal subsidi';$('dov').placeholder=DC[mm]?'Rp '+f(DC[mm]*1e6)+' (sesuai daftar)':'Isi nominal diskon';$('dv1').textContent=num($('dov').value)?'· Rp '+f(num($('dov').value))+' (diubah manual)':DC[mm]?'· Rp '+f(DC[mm]*1e6):'· tidak ada di daftar';$('dv2').textContent=num($('sov').value)?'· Rp '+f(num($('sov').value))+' (diubah manual, paket MTF & MUF)':'· '+([sub(mm)?'Rp '+f(sub(mm)*1e6)+' (paket MTF & MUF)':'',SLD()[mm]?'Rp '+f(SLD()[mm]*1e6)+' (paket Dipo)':''].filter(Boolean).join(' · ')||'tidak ada untuk model ini');$('dv3').textContent=WCv[mm]?'· +Rp '+f(WCv[mm]*1e6):'· tidak ada biaya';$('dv4').textContent=PKv[mm]?'· +Rp '+f(PKv[mm]*1e6):'· tidak berlaku untuk model ini';
@@ -427,7 +434,7 @@ return ' Pola DP '+fm+' tenor '+x.t+' bln: DP '+pc(a.dp)+' bunga '+pc(a.fl)+', D
 function rankBy(L,md,gD,gA){if(md=='dp')return L.sort((u,v)=>gD(u)-gD(v)||gA(u)-gA(v));if(md=='a')return L.sort((u,v)=>gA(u)-gA(v)||gD(u)-gD(v));
 if(md=='both'){const F=L.filter(u=>!L.some(v=>v!==u&&gD(v)<=gD(u)&&gA(v)<=gA(u)&&(gD(v)<gD(u)||gA(v)<gA(u))));return F.sort((u,v)=>gD(u)-gD(v))}return L}
 const BDG={r:'<span class="bd2">✅ Resmi</span>',e:t=>'<span class="bd2" style="background:var(--ac)">🔶 Estimasi'+(t||'')+'</span>'};
-var EA=[];function estHtml(all,q,qa,T,nx){EL=[];const k=+$('k').value/100,r=[],P0=!q&&!qa,MD0=QV.m;EA=calc(k);let base=all.filter(x=>!x.b).concat(crossRows(all,EA));if(P0)base=base.filter(x=>x.cross);
+var EA=[];function estHtml(all,q,qa,T,nx){EL=[];const k=+$('k').value/100,r=[],P0=!q&&!qa,MD0=QV.m;EA=calc(k);let base=all.filter(x=>!x.b).concat(crossRows(all,EA)).filter(lsOk);if(P0)base=base.filter(x=>x.cross);
 let pool=T=='all'?base:base.filter(x=>x.t==T),tn2='';
 if(T!='all'&&!pool.length){const bp={};base.forEach(x=>{const d=Math.abs(x.t-T);if(!bp[x.p]||d<bp[x.p])bp[x.p]=d});pool=base.filter(x=>Math.abs(x.t-T)==bp[x.p]);tn2='Tenor '+T+' bln tidak ada di brosur, jadi dipakai tenor terdekat tiap leasing. '}
 pool.forEach(x=>{const n=x.t,M=x.s=='M',c=(1+x.fl/100*n/12)/n,bs=x.o*(1+k)+x.ex-x.ds-x.sb,tq=B=>bs-B;let a,tdp,need=0;
@@ -447,7 +454,7 @@ return H+'<div class="n" style="margin:0 0 6px">'+tn2+(near?'Tidak ada yang pas 
 var QV=null;function doCari(){['qd','qa'].forEach(i=>{const v=num($(i).value);$(i).value=v?f(v):''});QV={q:num($('qd').value),qa:num($('qa').value),t:tn,o:$('o').value,m:$('lq').checked&&$('la').checked?'both':$('lq').checked?'dp':$('la').checked?'a':''};if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();up();tab(0)}
 function resetCari(){$('qd').value=$('qa').value='';QV=null;up();tab(1)}
 function cari(all){const E=$('qr');if(!QV){E.innerHTML='<div class="n">Isi DP dan/atau angsuran, atau centang DP/angsuran terendah, pilih tenor, lalu tekan Cari atau Enter.</div>';return}
-const q=QV.q,qa=QV.qa,T=QV.t,ML={dp:'DP terendah',a:'angsuran terendah',both:'DP & angsuran terendah'}[QV.m],FT=[ML?'cari '+ML:'',q?'TDP ≤ Rp '+f(q):'',qa?'angsuran ≤ Rp '+f(qa):'',T=='all'?'semua tenor':'tenor '+T+' bln'].filter(Boolean).join(' · ');
+const q=QV.q,qa=QV.qa,T=QV.t,ML={dp:'DP terendah',a:'angsuran terendah',both:'DP & angsuran terendah'}[QV.m],FT=[LSEL.length?'leasing '+LSEL.join(' + '):'semua leasing',ML?'cari '+ML:'',q?'TDP ≤ Rp '+f(q):'',qa?'angsuran ≤ Rp '+f(qa):'',T=='all'?'semua tenor':'tenor '+T+' bln'].filter(Boolean).join(' · ');
 if(!all.length){E.innerHTML=PLF[$('m').value]||PLV[$('m').value]?'<div class="n">Belum ada brosur leasing untuk unit ini. Semua angka di bawah 🔶 estimasi dari '+(PLF[$('m').value]?'OTR pricelist dealer Des 2026':'harga OFF PL Agustus 2026 (belum BBN/plat)')+' dan bunga leasing unit lain.</div>'+estHtml(all,q,qa,T,0):'<div class="n">Belum ada data untuk model ini.</div>';return}
 const fin=x=>x.d+x.ex-x.ds-x.sb,x0=all[0],sb0=$('dd2').checked?sbv(x0.m):0;
 let s=all.filter(x=>(T=='all'||x.t==T)&&(!q||fin(x)<=q)&&(!qa||x.a<=qa));
