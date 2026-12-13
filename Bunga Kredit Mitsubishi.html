@@ -23,6 +23,44 @@ input[type=text],input[type=password]{width:100%;padding:11px;border-radius:8px;
 .og{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;font-size:14px}.og span{display:block;font-size:11px;color:var(--mu)}.r2{margin-top:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.o,.k,.n{user-select:text;-webkit-user-select:text}.cp{margin-left:auto;padding:7px 12px;border:1px solid var(--ac);color:var(--ac);background:transparent;border-radius:8px;font-size:13px}.ca{float:right;padding:5px 10px;border:1px solid var(--ac);color:var(--ac);background:transparent;border-radius:8px;font-size:12px}[hidden]{display:none!important}textarea{width:100%;min-height:120px;padding:10px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:12px/1.4 ui-monospace,monospace}.sw{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--tx);padding:7px 0;margin:0}.sw input{width:22px;height:22px;accent-color:var(--ac);flex:none}.sw small{color:var(--mu);font-size:12px}#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:8px 14px;border-radius:99px;font-size:13px;opacity:0;transition:.2s;pointer-events:none;z-index:9}.n{font-size:11px;color:var(--mu);margin-top:6px}
 .tw{margin-bottom:12px}.tbs{display:flex;gap:6px;position:sticky;top:0;z-index:5;background:var(--bg);padding:6px 0 8px}.tbs button{flex:1;padding:10px 8px;border:1px solid var(--bd);border-radius:99px;background:var(--card);color:var(--tx);font-size:14px}.tbs button.on{background:var(--ac);color:#fff;border-color:var(--ac)}.sl{display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;align-items:flex-start;scrollbar-width:none;-webkit-overflow-scrolling:touch}.sl::-webkit-scrollbar{display:none}
 .lt{margin:0 -4px;user-select:text;-webkit-user-select:text}.lt table{font-size:13px}.lt th,.lt td{padding:7px 6px;vertical-align:top}.lt th{font-size:11px;white-space:normal}.lt td:first-child,.lt th:first-child{position:sticky;left:0;z-index:1;background:var(--card);white-space:normal;min-width:110px;max-width:140px}.lt td small{display:block;color:var(--mu);font-size:11px;font-weight:400}.lt tr.best td:first-child{box-shadow:inset 3px 0 var(--ok)}.lt .ac{white-space:nowrap}.lt .cp{margin:0;padding:5px 9px;font-size:12px}.lt .cs{display:block;margin-top:5px;padding:3px 8px;font-size:11px}.ib{border:1px solid var(--bd);background:transparent;color:var(--tx);border-radius:8px;padding:4px 8px;font-size:12px;margin-right:4px}.ib.wn{border-color:#e03131;color:#e03131}.lt .dr td{position:static;max-width:none;min-width:0;background:var(--bg);white-space:normal;text-align:left}.lt .dr td>div{position:sticky;left:6px;max-width:calc(100vw - 70px);font-size:12px;color:var(--mu)}.lt .dr .n{margin-top:4px}.lt td.bc{box-shadow:inset 0 0 0 2px var(--ok);border-radius:6px}.lt hr{border:0;border-top:1px dashed var(--bd);margin:5px 0}.lt td:not(:first-child){min-width:92px}.lt .td1{color:var(--tx);font-weight:600}.lt th.so{cursor:pointer;user-select:none;-webkit-user-select:none}.lt th.so i{font-style:normal;opacity:.45;margin-left:3px}.lt th.so.on{color:var(--ac)}.lt th.so.on i{opacity:1}.pn{flex:0 0 100%;min-width:0;scroll-snap-align:start;margin-bottom:0}.bnx summary{font-size:15px;font-weight:600;color:var(--tx)}
+
+/* ===== Redesign: tampilan lembut & lega ===== */
+:root{--bg:#f3f4f7;--card:#fff;--tx:#1c1f24;--mu:#6b7280;--bd:#e7e9ee;--ac:#e8590c;--ok:#16a34a;--sf:#f6f7f9;--acs:rgba(232,89,12,.1);--oks:rgba(22,163,74,.09);--bad:#d33;--bads:rgba(221,51,51,.1)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1013;--card:#171a1f;--tx:#e7e9ee;--mu:#8b929c;--bd:#262a31;--ac:#ff8a4c;--ok:#4cd08a;--sf:#1e2228;--acs:rgba(255,138,76,.14);--oks:rgba(76,208,138,.1);--bar:#4a2a17;--bad:#f07070;--bads:rgba(240,112,112,.12)}}
+body{font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif;padding:18px 14px 48px;max-width:720px;margin:0 auto;-webkit-font-smoothing:antialiased}
+h1{font-size:22px;font-weight:700;letter-spacing:-.01em;margin-bottom:4px}.s{font-size:13px;margin:0 0 14px}
+.c{border:1px solid var(--bd);border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+h2{font-size:16px;font-weight:650;margin:0 0 12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}h2 .ca{margin-left:auto;float:none}
+label{font-size:13px;font-weight:500;margin:14px 0 6px}
+select,input[type=text],input[type=password]{border-radius:12px;border:1px solid var(--bd);background:var(--sf);color:var(--tx);padding:12px 14px;font-size:16px;transition:border-color .15s,box-shadow .15s}
+select:focus,input[type=text]:focus,input[type=password]:focus{outline:none;border-color:var(--ac);box-shadow:0 0 0 3px var(--acs)}
+.chips{gap:8px}.chip{border:1px solid var(--bd);background:var(--sf);padding:8px 15px;font-size:13px;font-weight:500;transition:.15s}
+.chip.on{background:var(--acs);color:var(--ac);border-color:var(--ac)}
+.k{border:none;background:var(--sf);border-radius:14px;padding:12px 14px}.k b{font-size:18px;margin:2px 0}.k span{line-height:1.5}
+.lsb{border-radius:12px;background:var(--sf);padding:12px 14px;margin-top:14px}
+.sw{padding:8px 0}.sw input{width:20px;height:20px}
+.cp{border:none;border-radius:11px;padding:9px 16px;font-weight:600;background:var(--ac);color:#fff}
+.ca{border:none;border-radius:10px;padding:6px 12px;font-weight:600;background:var(--acs);color:var(--ac)}
+.x{border-radius:10px}.n{font-size:12px;line-height:1.55}
+details summary{font-size:13px}
+.tbs{padding:8px 0 10px;gap:8px}.tbs button{border:none;background:var(--card);box-shadow:inset 0 0 0 1px var(--bd);font-weight:600;padding:11px 8px;transition:.15s}.tbs button.on{background:var(--ac);color:#fff;box-shadow:none}
+#toast{border-radius:12px;padding:10px 16px;font-weight:600}
+/* tabel hasil */
+.lt{margin:0 -16px}.lt table{font-size:13px;border-collapse:separate;border-spacing:0}
+.lt th{font-size:11px;letter-spacing:.03em;color:var(--mu);font-weight:600;padding:10px;border-bottom:1px solid var(--bd);background:var(--card);white-space:nowrap;vertical-align:bottom}
+.lt td{padding:13px 10px;border-bottom:1px solid var(--bd)}.lt tr:last-child td{border-bottom:none}
+.lt td:first-child,.lt th:first-child{padding-left:16px;min-width:132px;max-width:152px}
+.lt td:first-child b{display:block;font-size:13.5px;font-weight:600;line-height:1.35}
+.lt td:not(:first-child){min-width:98px}.lt td b{font-size:15px;font-weight:650;font-variant-numeric:tabular-nums}
+.lt td small{font-size:11px;line-height:1.5;font-variant-numeric:tabular-nums}
+.lt td.bc{box-shadow:none;border-radius:0;background:var(--oks)}
+.lt .td1{display:table;margin-top:6px;padding:2px 9px;border-radius:99px;background:var(--sf);color:var(--tx);font-weight:600}
+.lt hr{border:0;border-top:1px dashed var(--bd);margin:8px 0}
+.lt .cs{display:inline-block;margin:7px 0 0;padding:3px 10px;font-size:11px;border-radius:8px;background:transparent;color:var(--ac);box-shadow:inset 0 0 0 1px var(--bd);font-weight:600}
+.lt .ac{padding-right:14px}.ib{border:none;background:var(--sf);color:var(--mu);border-radius:99px;width:30px;height:30px;padding:0;font-size:14px;margin:0}.ib.wn{background:var(--bads);color:var(--bad)}
+.lt th.so i{opacity:.35}.lt th.so.on{color:var(--ac)}
+.lt .dr td{background:var(--sf)!important;padding:12px 16px;line-height:1.6}.lt .dr td>div{left:16px}
+.xp{display:table;white-space:nowrap;margin-top:5px;padding:1px 8px;border-radius:99px;font-size:10.5px;font-weight:600;background:var(--sf);color:var(--mu)}.xp.bad{background:var(--bads);color:var(--bad)}
 </style></head><body>
 <h1>Bunga Kredit Mitsubishi</h1>
 <p class="s">Estimasi bunga dari OTR, TDP & angsuran di brosur leasing (Mandiri Tunas, MUF, CIMB Niaga, Dipo Star, Shinhan).</p>
@@ -309,7 +347,7 @@ const cv=(g,t)=>{const z=g[1].filter(x=>o.t(x)==t);return z.length?Math.min(...z
 if(so)RW.sort((u,v)=>{if(so.k=='p')return (PG[u[0]]||'').localeCompare(PG[v[0]]||'')*so.d;const t=+so.k.slice(1),A=cv(u,t),B=cv(v,t);if(A==null)return B==null?0:1;if(B==null)return -1;return (A-B)*so.d});
 PVG[id]=RW.map(g=>[...g[1]].sort((u,v)=>o.t(u)-o.t(v)));PVF[id]=o.tx;
 const hd=(lb,k)=>{const on=so&&so.k==k;return `<th class="so${on?' on':''}" onclick="srt('${id}','${k}',this)">${lb}<i>${on?(so.d>0?'▲':'▼'):'⇅'}</i></th>`};
-return '<div class="n" style="margin:0 0 4px">Satu baris = satu program leasing, kolom = tenor. Angka tebal = angsuran/bln. TDP yang sama di semua tenor ditulis sekali di bawah nama program. Ketuk judul tenor untuk urut angsuran tenor itu: ▲ terendah, ▼ tertinggi, ketuk ketiga kali untuk kembali.</div><div class="w lt" data-t="'+id+'"><table><tr>'+hd('Program <span style="font-weight:400">· angka dalam Rp</span>','p')+ts.map(t=>hd(t+' bln','t'+t)).join('')+'<th></th></tr>'+PVG[id].map((g,i)=>{const p=kf(g[0]),sd=new Set(g.map(o.d)).size==1&&!(o.nd&&o.nd(g[0]));
+return '<div class="n" style="margin:0 0 10px">Angka dalam Rupiah. Angka tebal = angsuran/bln. Ketuk judul kolom untuk urut ▲ terendah / ▼ tertinggi.</div><div class="w lt" data-t="'+id+'"><table><tr>'+hd('Program','p')+ts.map(t=>hd(t+' bln','t'+t)).join('')+'<th></th></tr>'+PVG[id].map((g,i)=>{const p=kf(g[0]),sd=new Set(g.map(o.d)).size==1&&!(o.nd&&o.nd(g[0]));
 return `<tr><td><b>${PG[p]}</b>${expi(p)}${sd?'<small class="td1">TDP '+f(o.d(g[0]))+'</small>':'<small>TDP beda per tenor</small>'}${o.tag?o.tag(g):''}</td>`+ts.map(t=>{const z=g.filter(x=>o.t(x)==t);return '<td'+(o.bt&&z.some(o.bt)?' class="bc"':'')+'>'+(z.length?z.map(x=>o.c(x,sd)+`<button class="cp cs" onclick="cpI('${id}',${i},${g.indexOf(x)})">Salin</button>`).join('<hr>'):'<span style="color:var(--mu)">–</span>')+'</td>'}).join('')+`<td class="ac"><button class="ib${o.w&&g.some(o.w)?' wn':''}" onclick="dTog(this)" aria-label="Detail">${o.w&&g.some(o.w)?'⚠':'ⓘ'}</button></td>`+'</tr>'+DR(ts.length+2,g.map(x=>'<b>'+o.t(x)+' bln</b> · '+o.dt(x)).join('<hr>'))}).join('')+TE}
 function cpI(id,i,j){const G=PVG[id];if(G&&G[i]&&G[i][j])cpT(PVF[id](G[i][j]))}
 const TH=(c,id,ks)=>'<div class="n" style="margin:0 0 4px">Ketuk judul kolom untuk urutkan: ▲ terendah dulu, ▼ tertinggi dulu, ketuk ketiga kali untuk kembali.</div><div class="w lt" data-t="'+id+'"><table><tr>'+c.map((h,j)=>{const k=ks&&ks[j],o=k&&SO[id]&&SO[id].k==k,lb=h+(j?'':' <span style="font-weight:400">· angka dalam Rp</span>');return k?`<th class="so${o?' on':''}" onclick="srt('${id}','${k}',this)">${lb}<i>${o?(SO[id].d>0?'▲':'▼'):'⇅'}</i></th>`:'<th>'+lb+'</th>'}).join('')+'<th></th></tr>',TE='</table></div>',DR=(n,h)=>`<tr class="dr" hidden><td colspan="${n}"><div>${h}</div></td></tr>`,AB=(c,w)=>`<td class="ac"><button class="ib${w?' wn':''}" onclick="dTog(this)" aria-label="Detail">${w?'⚠':'ⓘ'}</button><button class="cp" onclick="${c}">Salin</button></td>`;
@@ -340,7 +378,7 @@ const NM={};Object.keys(MD).forEach(k=>NM[MD[k].toLowerCase()]=k);
 const BR=R.slice(),BPG={...PG},BDC={...DC},BAR=JSON.parse(JSON.stringify(AR)),PGE={mt:'2026-11-30',ci:'2026-11-29',dc:'2026-09-30',db:'2026-09-30',d0:'2026-09-30',dx:'2026-10-31',dy:'2026-10-31',oc15:'2026-10-31',oc20:'2026-10-31',oc25:'2026-10-31',ob20:'2026-10-31',os55:'2026-10-31',os60:'2026-10-31',os65:'2026-10-31'},BPGE={...PGE};
 let CFG={programs:{},dealer:null,subsidi:null},dbd=null,rs=0;
 const clean=s=>String(s).replace(/[<>&"'`]/g,'');
-function expi(p){return PGE[p]?(new Date()>new Date(PGE[p]+'T23:59:59')?' <span style="color:#e03131;font-size:11px">⚠️ kedaluwarsa '+PGE[p]+'</span>':' <small>s/d '+PGE[p]+'</small>'):''}
+function expi(p){if(!PGE[p])return '';const d=new Date(PGE[p]+'T23:59:59'),t=d.toLocaleDateString('id-ID',{day:'numeric',month:'short'});return new Date()>d?' <span class="xp bad">Kedaluwarsa '+t+'</span>':' <span class="xp">s/d '+t+'</span>'}
 function applyCfg(){R.length=0;R.push(...BR);Object.keys(PG).forEach(k=>delete PG[k]);Object.assign(PG,BPG);Object.keys(PGE).forEach(k=>delete PGE[k]);Object.assign(PGE,BPGE);
 Object.keys(CFG.programs).forEach(id=>{const p=CFG.programs[id];for(let i=R.length-1;i>=0;i--)if(R[i].p==id)R.splice(i,1);PG[id]=p.nama;PGE[id]=p.berlaku||'';p.rows.forEach(r=>R.push(r))});
 Object.keys(DC).forEach(k=>delete DC[k]);Object.assign(DC,CFG.dealer||BDC);
